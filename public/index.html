@@ -439,6 +439,50 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
   .statement .meta,.video .meta{font-size:.7rem}
   .statement .read,.video .read{font-size:.8rem}
 }
+/* HALF-SIZE CARDS — statements, people and videos at about half their
+   previous height: tighter padding, smaller avatars/fonts, and text
+   clamped to a few lines. Still two per row on mobile. */
+.statements,.people,.videos{gap:8px}
+.statement{padding:9px;border-radius:13px;gap:5px}
+.statement-head{gap:6px}
+.statement-head .avatar{width:30px;height:30px;font-size:.78rem;border-width:1.5px}
+.statement-head h3{font-size:.86rem;line-height:1.25}
+.statement .role{font-size:.66rem;line-height:1.3;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.statement blockquote{font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.statement blockquote::before{display:inline;font-size:1rem;margin:0 0 0 3px}
+.statement .meta,.video .meta{font-size:.64rem}
+.person{padding:9px 8px;border-radius:13px}
+.person .avatar{width:36px;height:36px;font-size:.9rem;margin-bottom:5px;border-width:2px}
+.person h3{font-size:.88rem;line-height:1.25}
+.person .role{font-size:.68rem;line-height:1.3;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.person p{font-size:.74rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.video{border-radius:13px}
+.video .thumb{aspect-ratio:16/6.8}
+.thumb .play{width:30px;height:30px;font-size:.8rem}
+.thumb .where{font-size:.6rem;padding:2px 6px;bottom:5px;inset-inline-start:5px}
+.video .vbody{padding:8px;gap:4px}
+.video h3{font-size:.84rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video p{font-size:.74rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video .read{font-size:.74rem;padding:0}
+@media (max-width:720px){
+  .statements,.people,.videos{gap:6px}
+  .statement{padding:8px;border-radius:12px;gap:4px}
+  .statement-head .avatar{width:26px;height:26px;font-size:.7rem}
+  .statement-head h3{font-size:.8rem}
+  .statement .role{font-size:.62rem}
+  .statement blockquote{font-size:.76rem;line-height:1.4}
+  .person{padding:8px 6px;border-radius:12px}
+  .person .avatar{width:32px;height:32px;font-size:.82rem;margin-bottom:4px}
+  .person h3{font-size:.82rem}
+  .person .role{font-size:.64rem}
+  .person p{font-size:.71rem;line-height:1.38;-webkit-line-clamp:2}
+  .thumb .play{width:26px;height:26px;font-size:.72rem}
+  .video .vbody{padding:7px;gap:3px}
+  .video h3{font-size:.8rem}
+  .video p{font-size:.71rem;line-height:1.38}
+  .video .read{font-size:.71rem}
+  .statement .meta,.video .meta{font-size:.6rem}
+}
 </style>
 </head>
 <body>
@@ -520,13 +564,13 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
 
       <article class="statement">
         <div class="statement-head"><div class="avatar">בנ</div><div><h3>בנימין נתניהו</h3><p class="role">ראש האופוזיציה • יו״ר הליכוד</p></div></div>
-        <blockquote>בואו בהמוניכם, בואו להשמיע את קולכם. ואני חוזר ואומר: נעשה זאת באחריות, נעשה זאת בלי אלימות. כי זו לא דרכנו</blockquote>
+        <blockquote>בואו בהמוניכם להשמיע את קולכם. נעשה זאת באחריות, בלי אלימות — כי זו לא דרכנו</blockquote>
         <div class="meta"><span class="time">24.12.2026 • 18:29</span></div>
       </article>
 
       <article class="statement">
         <div class="statement-head"><div class="avatar">בק</div><div><h3>ברל׳ה קרומבי</h3><p class="role">יו״ר תנועת תקומה</p></div></div>
-        <blockquote>הציבור הלאומי התעורר וממשיך לממש את זכותו הדמוקרטית למחאה. במוצאי שבת הקרובה נוכיח שוב שהמחנה הלאומי כאן, נחוש יותר מתמיד, ושום דבר לא יעצור אותו</blockquote>
+        <blockquote>הציבור הלאומי התעורר. במוצאי שבת נוכיח שוב שהמחנה הלאומי כאן, נחוש מתמיד</blockquote>
         <div class="meta"><span class="time">23.12.2026 • 08:56</span></div>
       </article>
 
@@ -538,13 +582,13 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
 
       <article class="statement">
         <div class="statement-head"><div class="avatar">אב</div><div><h3>איתמר בן גביר</h3><p class="role">יו״ר עוצמה יהודית</p></div></div>
-        <blockquote>גדי איזנקוט, אם אתם חושבים שרק צד אחד יודע לעשות קפלן, אתם טועים ובגדול. אנחנו נעשה לכם קפלן על סטרואידים</blockquote>
+        <blockquote>אם חשבתם שרק צד אחד יודע לעשות קפלן — טעיתם. נעשה לכם קפלן על סטרואידים</blockquote>
         <div class="meta"><span class="time">19.12.2026 • מוצ״ש, צומת בגין־קפלן</span></div>
       </article>
 
       <article class="statement">
         <div class="statement-head"><div class="avatar">לס</div><div><h3>לימור סון הר־מלך</h3><p class="role">חברת כנסת מעוצמה יהודית</p></div></div>
-        <blockquote>המפגינים הללו הם גיבורים. נערים ונערות, צעירים ומבוגרים, שעומדים באומץ מול מדיניות הממשלה, מוחים על העוול הנורא ומוכנים לשלם מחיר אישי כבד על נאמנותם לעם ישראל</blockquote>
+        <blockquote>המפגינים הללו הם גיבורים, שעומדים באומץ ומוכנים לשלם מחיר אישי על נאמנותם לעם ישראל</blockquote>
         <div class="meta"><span class="time">17.12.2026 • הפגנת הימין בירושלים</span></div>
       </article>
 
@@ -701,14 +745,14 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
   <section id="people">
     <div class="sec-head"><h2>💪 אנשי הימין המרכזיים</h2><p>הדמויות שמובילות את המחאה</p></div>
     <div class="grid people">
-      <article class="person"><div class="avatar">בנ</div><h3>בנימין נתניהו</h3><p class="role">ראש האופוזיציה • יו״ר הליכוד</p><p>קרא לציבור להגיע להפגנות בקפלן במוצאי שבת ב־20:30: ״המחנה הלאומי בקפלן! נלחמים למען המדינה האהובה שלנו, ואנחנו ננצח!״</p></article>
-      <article class="person"><div class="avatar">אב</div><h3>איתמר בן גביר</h3><p class="role">יו״ר עוצמה יהודית</p><p>מהדמויות הבולטות במחאה נגד הממשלה, נאם בהפגנות בקפלן ומהדהד את הקריאה לצאת לרחובות ברשתות החברתיות.</p></article>
-      <article class="person"><div class="avatar">בק</div><h3>ברל׳ה קרומבי</h3><p class="role">יו״ר תנועת תקומה</p><p>מארגן מערך המחאה הארצי ועצרות מוצאי השבת בצומת בגין־קפלן, כולל מערך ההסעות מכל רחבי הארץ.</p></article>
-      <article class="person"><div class="avatar">יל</div><h3>יריב לוין</h3><p class="role">חבר כנסת מהליכוד</p><p>נאם בהפגנת הימין בקפלן לצד שרים לשעבר וחברי כנסת מהאופוזיציה, ופנה בעניין תגבור הרכבות להפגנה.</p></article>
-      <article class="person"><div class="avatar">אכ</div><h3>אלמוג כהן</h3><p class="role">חבר כנסת</p><p>מהנואמים בהפגנות קפלן ומהדמויות הבולטות במחאה נגד ממשלת איזנקוט.</p></article>
-      <article class="person"><div class="avatar">לס</div><h3>לימור סון הר־מלך</h3><p class="role">חברת כנסת מעוצמה יהודית</p><p>מהדמויות הבולטות במחאה, לצד חברי כנסת ומארגנים מהמחנה הלאומי.</p></article>
-      <article class="person"><div class="avatar">מפ</div><h3>משה פייגלין</h3><p class="role">תנועת ״זו ארצנו״</p><p>חידש את פעילות תנועת ״זו ארצנו״ בדצמבר 2026 ונאם בהפגנת הימין בקפלן.</p></article>
-      <article class="person"><div class="avatar">אב</div><h3>איציק בונצל</h3><p class="role">אב שכול • נואם מרכזי בקפלן</p><p>מהנואמים המרכזיים בהפגנת הימין בקפלן, לצד משפחות שכולות ומשרתי מילואים.</p></article>
+      <article class="person"><div class="avatar">בנ</div><h3>בנימין נתניהו</h3><p class="role">ראש האופוזיציה • יו״ר הליכוד</p><p>קרא להגיע לקפלן במוצ״ש ב־20:30: ״נלחמים למען המדינה — ואנחנו ננצח!״</p></article>
+      <article class="person"><div class="avatar">אב</div><h3>איתמר בן גביר</h3><p class="role">יו״ר עוצמה יהודית</p><p>מהדמויות הבולטות במחאה, נאם בהפגנות בקפלן.</p></article>
+      <article class="person"><div class="avatar">בק</div><h3>ברל׳ה קרומבי</h3><p class="role">יו״ר תנועת תקומה</p><p>מארגן המחאה הארצית ועצרות מוצ״ש בקפלן.</p></article>
+      <article class="person"><div class="avatar">יל</div><h3>יריב לוין</h3><p class="role">חבר כנסת מהליכוד</p><p>נאם בהפגנת הימין בקפלן לצד חברי האופוזיציה.</p></article>
+      <article class="person"><div class="avatar">אכ</div><h3>אלמוג כהן</h3><p class="role">חבר כנסת</p><p>מהנואמים הבולטים בהפגנות קפלן.</p></article>
+      <article class="person"><div class="avatar">לס</div><h3>לימור סון הר־מלך</h3><p class="role">חברת כנסת מעוצמה יהודית</p><p>מהדמויות הבולטות במחאה הלאומית.</p></article>
+      <article class="person"><div class="avatar">מפ</div><h3>משה פייגלין</h3><p class="role">תנועת ״זו ארצנו״</p><p>חידש את ״זו ארצנו״ ונאם בקפלן.</p></article>
+      <article class="person"><div class="avatar">אב</div><h3>איציק בונצל</h3><p class="role">אב שכול • נואם מרכזי בקפלן</p><p>מהנואמים המרכזיים בהפגנת קפלן.</p></article>
     </div>
   </section>
 
@@ -723,7 +767,7 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
         <div class="vbody">
           <div class="meta"><span class="time">דצמבר 2026</span></div>
           <h3>קפלן רעדה: המסר העוצמתי של מפגיני הימין</h3>
-          <p>התיעוד מסיום הפגנת הענק של הימין בקפלן: ״העם הטוב והחזק בעולם הגיע שוב בהמוניו לזעוק — עוד לא אבדה תקוותנו, זו רק ההתחלה״.</p>
+          <p>מסיום הפגנת הענק בקפלן: ״עוד לא אבדה תקוותנו, זו רק ההתחלה״.</p>
           <a class="read" href="https://www.youtube.com/watch?v=5rD8neM-fHs" target="_blank" rel="noopener">▶ לצפייה בסרטון ←</a>
         </div>
       </article>
@@ -732,8 +776,8 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
         <a class="thumb" href="https://www.youtube.com/shorts/prH9I8-xfKY" target="_blank" rel="noopener" aria-label="צפייה בסרטון: נתניהו קורא להפגנה"><span class="play">▶</span><span class="where">📍 קריאה להפגנה בקפלן</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
-          <h3>נתניהו: ״מוצאי שבת, 20:30, תל אביב — הפגנת גוש הימין. בואו!״</h3>
-          <p>סרטון הקריאה של ראש האופוזיציה בנימין נתניהו לציבור הימין להגיע להפגנה בצומת בגין־קפלן.</p>
+          <h3>נתניהו: ״מוצ״ש, 20:30, תל אביב — בואו!״</h3>
+          <p>קריאת נתניהו לציבור הימין להגיע לבגין־קפלן.</p>
           <a class="read" href="https://www.youtube.com/shorts/prH9I8-xfKY" target="_blank" rel="noopener">▶ לצפייה בסרטון ←</a>
         </div>
       </article>
@@ -743,7 +787,7 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
         <div class="vbody">
           <div class="meta"><span class="time">23.12.2026</span></div>
           <h3>שבוע שלישי ברציפות: המחאה חוזרת לקפלן</h3>
-          <p>סרטון ותיעוד מהפגנת תקומה בקפלן לקראת עצרת מוצאי השבת, בדרישה לממשלת אחדות לאומית של המפלגות הציוניות.</p>
+          <p>תיעוד מהפגנת תקומה בקפלן לקראת עצרת מוצ״ש.</p>
           <a class="read" href="https://www.inn.co.il/news/713895" target="_blank" rel="noopener">▶ לצפייה בסרטון ←</a>
         </div>
       </article>
@@ -753,7 +797,7 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
         <div class="vbody">
           <div class="meta"><span class="time">21.12.2026 • 21:27</span></div>
           <h3>הרגע שבו הכאוס ברכבת יצא משליטה</h3>
-          <p>תיעוד מתוך הקרון בדרך להפגנת הימין בקפלן: צפיפות קשה, ידית חירום שנמשכה ב־21:41 ונוסעים על המסילות — עד להשבתת תנועת הרכבות לשלוש שעות.</p>
+          <p>צפיפות קשה בקרון בדרך לקפלן, עד להשבתת הרכבות.</p>
           <a class="read" href="https://www.israelhayom.co.il/news/local/article/22114428?utm_source=hayom&amp;utm_medium=internal&amp;utm_campaign=related_content&amp;utm_content=news" target="_blank" rel="noopener">▶ לצפייה בסרטון ←</a>
         </div>
       </article>
@@ -763,7 +807,7 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
         <div class="vbody">
           <div class="meta"><span class="time">עודכן 24.12.2026 • 13:57</span></div>
           <h3>הפגנות הימין — תמונות וסרטונים מהשטח</h3>
-          <p>תמונות וסרטונים מהפגנת הענק בקפלן וממוקדי המחאה ברחבי הארץ.</p>
+          <p>מהפגנת הענק בקפלן וממוקדי המחאה בארץ.</p>
           <a class="read" href="https://0404.co.il/yamin" target="_blank" rel="noopener">▶ לצפייה בסרטון ←</a>
         </div>
       </article>
@@ -772,8 +816,8 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
         <a class="thumb" href="https://ftisrael.org/right-wing-protest-a-report-from-the-ground/" target="_blank" rel="noopener" aria-label="צפייה בסרטון: הפגנות הימין בקפלן"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">דצמבר 2026</span></div>
-          <h3>דיווח מהשטח: הפגנות הימין בקפלן ב־12 וב־19 בדצמבר</h3>
-          <p>סרטוני וידאו מההפגנות בצומת קפלן, מהקריאות של המפגינים ומהאווירה בלב תל אביב.</p>
+          <h3>דיווח מהשטח: קפלן, 12 ו־19 בדצמבר</h3>
+          <p>וידאו מההפגנות והאווירה בצומת קפלן.</p>
           <a class="read" href="https://ftisrael.org/right-wing-protest-a-report-from-the-ground/" target="_blank" rel="noopener">▶ לצפייה בסרטון ←</a>
         </div>
       </article>
