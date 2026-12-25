@@ -24,12 +24,21 @@ function readUpdates() {
   catch { return { updatedAt: null, items: [] }; }
 }
 
+let visitors = { total: 0, today: 0, day: "", lastAt: null };
+function countVisit() {
+  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+  if (visitors.day !== day) { visitors.day = day; visitors.today = 0; }
+  visitors.total++; visitors.today++; visitors.lastAt = new Date().toISOString();
+}
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "OPTIONS") return send(res, 204, "");
 
   if (url.pathname === "/api/health")
     return send(res, 200, JSON.stringify({ ok: true, name: "The Right Bloc", time: new Date().toISOString() }));
+
+  if (url.pathname === "/api/visitors" && req.method === "GET")
+    return send(res, 200, JSON.stringify(visitors));
 
   // Site checks this every 10 seconds
   if (url.pathname === "/api/updates" && req.method === "GET")
@@ -56,6 +65,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === "/" || url.pathname === "/index.html") {
+    countVisit();
     fs.readFile(INDEX, (err, buf) => {
       if (err) return send(res, 500, "index.html missing", "text/plain; charset=utf-8");
       send(res, 200, buf, "text/html; charset=utf-8");
