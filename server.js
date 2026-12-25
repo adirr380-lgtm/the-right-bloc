@@ -97,6 +97,20 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (url.pathname === "/assets/flag.jpg") {
+    fs.readFile(path.join(ROOT, "public", "assets", "flag.jpg"), (err, buf) => {
+      if (err) return send(res, 404, JSON.stringify({ error: "not found" }));
+      res.writeHead(200, {
+        "Content-Type": "image/jpeg",
+        "Content-Length": buf.length,
+        "Cache-Control": "public, max-age=86400",
+        "Access-Control-Allow-Origin": "*"
+      });
+      res.end(buf);
+    });
+    return;
+  }
+
   if (url.pathname === "/" || url.pathname === "/index.html") {
     countVisit();
     fs.readFile(INDEX, (err, buf) => {
