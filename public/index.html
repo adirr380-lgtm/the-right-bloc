@@ -809,6 +809,13 @@ html.trb-banned .ban-overlay{display:flex}
 .options-menu{gap:5px;margin-top:6px}
 .options-menu a{min-height:38px;padding:5px 4px;font-size:.82rem;border-radius:11px;gap:4px;line-height:1.15}
 @media (max-width:720px){.options-menu a{min-height:36px;font-size:.8rem;padding:4px 3px}}
+
+/* VIDEO THUMBNAILS — original video preview images */
+.thumb{overflow:hidden}
+.thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,43,.08),rgba(3,14,43,.38))}
+.thumb .play,.thumb .where{position:relative;z-index:2}
+.thumb .where{position:absolute}
 </style>
 <script>try{if(localStorage.getItem("trb_banned")==="1")document.documentElement.classList.add("trb-banned");}catch(e){}</script>
 </head>
@@ -1350,7 +1357,7 @@ html.trb-banned .ban-overlay{display:flex}
     <div class="grid videos" id="videoGrid">
 
       <article class="card video">
-        <a class="thumb" href="https://www.youtube.com/watch?v=5rD8neM-fHs" target="_blank" rel="noopener" aria-label="צפייה בסרטון: קפלן רעדה"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=5rD8neM-fHs" target="_blank" rel="noopener" aria-label="צפייה בסרטון: קפלן רעדה"><img class="thumb-img" src="https://i.ytimg.com/vi/5rD8neM-fHs/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">דצמבר 2026</span></div>
           <h3>קפלן רעדה: המסר העוצמתי של מפגיני הימין</h3>
@@ -1360,7 +1367,7 @@ html.trb-banned .ban-overlay{display:flex}
       </article>
 
       <article class="card video">
-        <a class="thumb" href="https://www.youtube.com/shorts/prH9I8-xfKY" target="_blank" rel="noopener" aria-label="צפייה בסרטון: נתניהו קורא להפגנה"><span class="play">▶</span><span class="where">📍 קריאה להפגנה בקפלן</span></a>
+        <a class="thumb" href="https://www.youtube.com/shorts/prH9I8-xfKY" target="_blank" rel="noopener" aria-label="צפייה בסרטון: נתניהו קורא להפגנה"><img class="thumb-img" src="https://i.ytimg.com/vi/prH9I8-xfKY/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 קריאה להפגנה בקפלן</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
           <h3>נתניהו: ״מוצ״ש, 20:30, תל אביב — בואו!״</h3>
@@ -1370,7 +1377,7 @@ html.trb-banned .ban-overlay{display:flex}
       </article>
 
       <article class="card video">
-        <a class="thumb" href="https://www.inn.co.il/news/713895" target="_blank" rel="noopener" aria-label="צפייה בסרטון: המחאה חוזרת לקפלן"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
+        <a class="thumb" href="https://www.inn.co.il/news/713895" target="_blank" rel="noopener" aria-label="צפייה בסרטון: המחאה חוזרת לקפלן"><img class="thumb-img" src="https://i.ytimg.com/vi/IMwUMheaLPg/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">23.12.2026</span></div>
           <h3>שבוע שלישי ברציפות: המחאה חוזרת לקפלן</h3>
@@ -1380,7 +1387,7 @@ html.trb-banned .ban-overlay{display:flex}
       </article>
 
       <article class="card video">
-        <a class="thumb" href="https://www.israelhayom.co.il/news/local/article/22114428?utm_source=hayom&amp;utm_medium=internal&amp;utm_campaign=related_content&amp;utm_content=news" target="_blank" rel="noopener" aria-label="צפייה בתיעוד מהרכבת"><span class="play">▶</span><span class="where">📍 תחנת תל אביב השלום</span></a>
+        <a class="thumb" href="https://www.israelhayom.co.il/news/local/article/22114428?utm_source=hayom&amp;utm_medium=internal&amp;utm_campaign=related_content&amp;utm_content=news" target="_blank" rel="noopener" aria-label="צפייה בתיעוד מהרכבת"><img class="thumb-img" src="https://www.israelhayom.co.il/wp-content/uploads/2026/12/21/train_emergency_brake-960x640.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 תחנת תל אביב השלום</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">21.12.2026 • 21:27</span></div>
           <h3>הרגע שבו הכאוס ברכבת יצא משליטה</h3>
@@ -1390,7 +1397,7 @@ html.trb-banned .ban-overlay{display:flex}
       </article>
 
       <article class="card video">
-        <a class="thumb" href="https://0404.co.il/yamin" target="_blank" rel="noopener" aria-label="צפייה בסרטון: תמונות וסרטונים מהשטח"><span class="play">▶</span><span class="where">📍 קפלן וכל הארץ</span></a>
+        <a class="thumb" href="https://0404.co.il/yamin" target="_blank" rel="noopener" aria-label="צפייה בסרטון: תמונות וסרטונים מהשטח"><img class="thumb-img" src="https://i.ytimg.com/vi/G7Mcus2oeWE/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 קפלן וכל הארץ</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">עודכן 24.12.2026 • 13:57</span></div>
           <h3>הפגנות הימין — תמונות וסרטונים מהשטח</h3>
@@ -1400,7 +1407,7 @@ html.trb-banned .ban-overlay{display:flex}
       </article>
 
       <article class="card video">
-        <a class="thumb" href="https://ftisrael.org/right-wing-protest-a-report-from-the-ground/" target="_blank" rel="noopener" aria-label="צפייה בסרטון: הפגנות הימין בקפלן"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
+        <a class="thumb" href="https://ftisrael.org/right-wing-protest-a-report-from-the-ground/" target="_blank" rel="noopener" aria-label="צפייה בסרטון: הפגנות הימין בקפלן"><img class="thumb-img" src="https://i.ytimg.com/vi/8UttXdii7M0/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 צומת קפלן, תל אביב</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">דצמבר 2026</span></div>
           <h3>דיווח מהשטח: קפלן, 12 ו־19 בדצמבר</h3>
@@ -1419,7 +1426,7 @@ html.trb-banned .ban-overlay{display:flex}
     <div class="sec-head"><h2>🔥 האמת המכוערת על השמאל</h2><p>הסרטונים שהם לא רוצים שתראו — הממשלה הנוכחית כמו שהיא</p></div>
     <div class="grid videos">
       <article class="card video">
-        <a class="thumb" href="https://www.instagram.com/reel/DhV30IYIVJ4/" target="_blank" rel="noopener" aria-label="צפייה בסרטון: טיבי על הכתפיים — ודגל פלסטין מאחוריו"><span class="play">▶</span><span class="where">📍 טייבה</span></a>
+        <a class="thumb" href="https://www.instagram.com/reel/DhV30IYIVJ4/" target="_blank" rel="noopener" aria-label="צפייה בסרטון: טיבי על הכתפיים — ודגל פלסטין מאחוריו"><img class="thumb-img" src="https://www.instagram.com/reel/DhV30IYIVJ4/media/?size=l" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 טייבה</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
           <h3>טיבי על הכתפיים — ודגל פלסטין מאחוריו</h3>
@@ -1428,7 +1435,7 @@ html.trb-banned .ban-overlay{display:flex}
         </div>
       </article>
       <article class="card video">
-        <a class="thumb" href="https://www.youtube.com/embed/WPCPpn8nkR0" target="_blank" rel="noopener" aria-label="צפייה בסרטון: המהומה בכנסת: טיבי נבחר ליו״ר ועדת הבריאות"><span class="play">▶</span><span class="where">📍 הכנסת, ירושלים</span></a>
+        <a class="thumb" href="https://www.youtube.com/embed/WPCPpn8nkR0" target="_blank" rel="noopener" aria-label="צפייה בסרטון: המהומה בכנסת: טיבי נבחר ליו״ר ועדת הבריאות"><img class="thumb-img" src="https://i.ytimg.com/vi/WPCPpn8nkR0/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 הכנסת, ירושלים</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">23.12.2026</span></div>
           <h3>המהומה בכנסת: טיבי נבחר ליו״ר ועדת הבריאות</h3>
@@ -1437,7 +1444,7 @@ html.trb-banned .ban-overlay{display:flex}
         </div>
       </article>
       <article class="card video">
-        <a class="thumb" href="https://www.youtube.com/watch?v=BDyfl6yDfvI" target="_blank" rel="noopener" aria-label="צפייה בסרטון: יאיר גולן מסביר: למה הפגנות השמאל שונות"><span class="play">▶</span><span class="where">📍 אולפן</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=BDyfl6yDfvI" target="_blank" rel="noopener" aria-label="צפייה בסרטון: יאיר גולן מסביר: למה הפגנות השמאל שונות"><img class="thumb-img" src="https://i.ytimg.com/vi/BDyfl6yDfvI/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 אולפן</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
           <h3>יאיר גולן מסביר: למה הפגנות השמאל שונות</h3>
@@ -1446,7 +1453,7 @@ html.trb-banned .ban-overlay{display:flex}
         </div>
       </article>
       <article class="card video">
-        <a class="thumb" href="https://www.youtube.com/shorts/Y-UDRFXXlW8" target="_blank" rel="noopener" aria-label="צפייה בסרטון: גולן על לזימי: ״היא חברה, אני תומך בחברים שלי״"><span class="play">▶</span><span class="where">📍 אולפן</span></a>
+        <a class="thumb" href="https://www.youtube.com/shorts/Y-UDRFXXlW8" target="_blank" rel="noopener" aria-label="צפייה בסרטון: גולן על לזימי: ״היא חברה, אני תומך בחברים שלי״"><img class="thumb-img" src="https://i.ytimg.com/vi/Y-UDRFXXlW8/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 אולפן</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
           <h3>גולן על לזימי: ״היא חברה, אני תומך בחברים שלי״</h3>
@@ -1455,7 +1462,7 @@ html.trb-banned .ban-overlay{display:flex}
         </div>
       </article>
       <article class="card video">
-        <a class="thumb" href="https://www.ynet.co.il/sport/israelisoccer/article/bkd5nwjz7e" target="_blank" rel="noopener" aria-label="צפייה בסרטון: טייבה נסגרה: רעולי פנים ודגלי פלסטין בכניסה"><span class="play">▶</span><span class="where">📍 הכניסה לטייבה</span></a>
+        <a class="thumb" href="https://www.ynet.co.il/sport/israelisoccer/article/bkd5nwjz7e" target="_blank" rel="noopener" aria-label="צפייה בסרטון: טייבה נסגרה: רעולי פנים ודגלי פלסטין בכניסה"><img class="thumb-img" src="https://www.instagram.com/reel/DhV5CaMOjSm/media/?size=l" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 הכניסה לטייבה</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
           <h3>טייבה נסגרה: רעולי פנים ודגלי פלסטין בכניסה</h3>
@@ -1464,7 +1471,7 @@ html.trb-banned .ban-overlay{display:flex}
         </div>
       </article>
       <article class="card video">
-        <a class="thumb" href="https://www.mako.co.il/news-politics/2026_q4/Article-117328bdb24a2a1034.htm" target="_blank" rel="noopener" aria-label="צפייה בסרטון: הריאיון של גולן: אכיפה קשה נגד מפגיני הימין"><span class="play">▶</span><span class="where">📍 אולפן</span></a>
+        <a class="thumb" href="https://www.mako.co.il/news-politics/2026_q4/Article-117328bdb24a2a1034.htm" target="_blank" rel="noopener" aria-label="צפייה בסרטון: הריאיון של גולן: אכיפה קשה נגד מפגיני הימין"><img class="thumb-img" src="https://img.mako.co.il/2026/12/17/Mahadura_Merkazit_171226_VOD_autoOrient_i.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play">▶</span><span class="where">📍 אולפן</span></a>
         <div class="vbody">
           <div class="meta"><span class="time">24.12.2026</span></div>
           <h3>הריאיון של גולן: אכיפה קשה נגד מפגיני הימין</h3>
