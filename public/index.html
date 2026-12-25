@@ -624,7 +624,7 @@ footer{padding-inline:clamp(14px,2.5vw,28px)}
   .share-bar .share-btn{flex:1 1 0;min-height:50px;padding:10px 4px;font-size:.94rem;gap:6px}
   .share-bar .share-btn svg{width:20px;height:20px}
   .share-row .share-btn{flex:1 1 42%}
-  main.wrap,.wrap{padding-bottom:158px}
+  main.wrap,.wrap{padding-bottom:96px}
   .to-top{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .breaking{margin-top:20px;padding:20px 14px 22px}
@@ -708,7 +708,7 @@ html.trb-banned{overflow:hidden}
 html.trb-banned body>*:not(.ban-overlay){display:none!important}
 html.trb-banned .ban-overlay{display:flex}
 @media (max-width:720px){
-  .chat-fab{inset-inline-start:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));min-height:54px;padding:12px 19px;font-size:1rem}
+  .chat-fab{inset-inline-start:12px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));min-height:54px;padding:12px 19px;font-size:1rem}
   .chat-panel{inset-inline-start:12px;bottom:calc(154px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));height:min(520px,calc(100dvh - 190px))}
 }
 @media (prefers-reduced-motion:reduce){.chat-fab .chat-dot{animation:none}}
@@ -1445,12 +1445,6 @@ html.trb-banned .ban-overlay{display:flex}
   </footer>
 </main>
 
-<nav class="share-bar" aria-label="שיתוף האתר">
-        <a class="share-btn share-wa" href="https://wa.me/?text=%F0%9F%94%A5%20%D7%9E%D7%95%D7%A6%D7%B4%D7%A9%2020%3A30%20%E2%80%94%20%D7%A7%D7%A4%D7%9C%D7%9F%20%D7%A4%D7%99%D7%A0%D7%AA%20%D7%91%D7%92%D7%99%D7%9F%2C%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91.%20%D7%A0%D7%AA%D7%A0%D7%99%D7%94%D7%95%3A%20%D7%B4%D7%90%D7%A0%D7%99%20%D7%A9%D7%9C%D7%99%D7%97%20%D7%A6%D7%99%D7%91%D7%95%D7%A8%20%D7%A2%D7%9D%20%D7%A6%D7%99%D7%91%D7%95%D7%A8%20%D7%A2%D7%A0%D7%A7%D7%B4.%20%D7%9B%D7%9C%20%D7%94%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%9E%D7%94%D7%A4%D7%92%D7%A0%D7%95%D7%AA%20%D7%94%D7%99%D7%9E%D7%99%D7%9F%20%D7%9B%D7%90%D7%9F%20%F0%9F%91%87%20https%3A//the-right-bloc.onrender.com%20%F0%9F%87%AE%F0%9F%87%B1%F0%9F%92%AA" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.1 3C9.4 3 4 8.4 4 15.1c0 2.4.7 4.7 2 6.7L4 29l7.4-1.9c1.4.8 3 1.2 4.7 1.2 6.7 0 12.1-5.4 12.1-12.1C28.2 8.4 22.8 3 16.1 3Zm5.8 17.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg><span>וואטסאפ</span></a>
-        <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthe-right-bloc.onrender.com" target="_blank" rel="noopener" aria-label="שיתוף בפייסבוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg><span>פייסבוק</span></a>
-        <button class="share-btn share-tt" type="button" data-copy-share aria-label="העתקת הקישור לשיתוף בטיקטוק"><span class="tt-note" aria-hidden="true">♪</span><span>טיקטוק</span></button>
-        <button class="share-btn share-more" type="button" data-native-share aria-label="שיתוף נוסף"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="18" cy="5" r="3" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r="3" fill="currentColor" stroke="none"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg><span>שתפו</span></button>
-</nav>
 <div class="toast" id="shareToast" role="status" aria-live="polite"></div>
 
 <!-- ANONYMOUS CHAT -->
