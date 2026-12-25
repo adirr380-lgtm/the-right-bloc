@@ -390,6 +390,60 @@ main.wrap{width:min(1120px,calc(100% - 172px));padding-inline:10px}
 @media (prefers-reduced-motion:reduce){
   .flag-rail{animation:none}
 }
+/* COMPACT CARDS — statements, people and videos smaller, two per row
+   (also on mobile, between the side flag rails). Wider screens keep
+   more columns so the cards stay small there too. */
+.statements,.people,.videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.statement,.person,.video{min-width:0;overflow-wrap:break-word}
+.statement{padding:14px;border-radius:16px;gap:9px}
+.statement-head{gap:9px}
+.statement-head>div{min-width:0}
+.statement-head .avatar{width:42px;height:42px;font-size:1rem;border-width:2px}
+.statement-head h3{font-size:1rem;line-height:1.3}
+.statement .role{font-size:.78rem;line-height:1.35}
+.statement blockquote{font-size:.96rem;line-height:1.6}
+.statement blockquote::before{font-size:1.3rem;margin-bottom:4px}
+.statement .meta,.video .meta{font-size:.74rem;gap:5px}
+.statement .src,.video .src{margin-inline-start:0}
+.statement .read,.video .read{font-size:.84rem;padding:2px 0}
+.person{padding:14px 12px;border-radius:16px}
+.person .avatar{width:52px;height:52px;font-size:1.15rem;margin-bottom:8px;border-width:2.5px}
+.person h3{font-size:1.02rem;line-height:1.3}
+.person .role{font-size:.8rem;line-height:1.4;margin:4px 0 6px}
+.person p{font-size:.86rem;line-height:1.55}
+.video .thumb{aspect-ratio:16/9}
+.thumb .play{width:44px;height:44px;font-size:1.1rem}
+.thumb .where{font-size:.7rem;padding:3px 8px;bottom:7px;inset-inline-start:7px;max-width:calc(100% - 14px)}
+.video .vbody{padding:12px;gap:7px}
+.video h3{font-size:.98rem;line-height:1.4}
+.video p{font-size:.86rem;line-height:1.55}
+@media (min-width:900px){
+  .statements,.videos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .people{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .statements,.people,.videos{gap:12px}
+}
+@media (max-width:720px){
+  .statements,.people,.videos{gap:8px}
+  .statement{padding:11px;border-radius:14px;gap:7px}
+  .statement-head{gap:7px}
+  .statement-head .avatar{width:36px;height:36px;font-size:.9rem}
+  .statement-head h3{font-size:.92rem}
+  .statement .role{font-size:.72rem}
+  .statement blockquote{font-size:.88rem;line-height:1.55}
+  .statement blockquote::before{font-size:1.1rem;margin-bottom:2px}
+  .person{padding:11px 9px;border-radius:14px}
+  .person .avatar{width:44px;height:44px;font-size:1rem;margin-bottom:6px}
+  .person h3{font-size:.94rem}
+  .person .role{font-size:.74rem}
+  .person p{font-size:.8rem;line-height:1.5}
+  .thumb .play{width:38px;height:38px;font-size:1rem}
+  .thumb .where{font-size:.66rem}
+  .video .vbody{padding:10px;gap:6px}
+  .video h3{font-size:.9rem}
+  .video p{font-size:.8rem;line-height:1.5}
+  .statement .meta,.video .meta{font-size:.7rem}
+  .statement .read,.video .read{font-size:.8rem}
+}
 </style>
 </head>
 <body>
