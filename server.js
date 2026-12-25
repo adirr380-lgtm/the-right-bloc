@@ -36,6 +36,7 @@ function countGroup() {
   if (groupClicks.day !== day) { groupClicks.day = day; groupClicks.today = 0; }
   groupClicks.total++; groupClicks.today++; groupClicks.lastAt = new Date().toISOString();
 }
+let chatMessages = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "OPTIONS") return send(res, 204, "");
@@ -48,6 +49,24 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === "/api/group" && req.method === "GET")
     return send(res, 200, JSON.stringify(groupClicks));
+  if (url.pathname === "/api/chat" && req.method === "GET")
+    return send(res, 200, JSON.stringify({ messages: chatMessages.slice(-100) }));
+  if (url.pathname === "/api/chat" && req.method === "POST") {
+    let body = "";
+    req.on("data", c => { body += c; if (body.length > 10000) req.destroy(); });
+    req.on("end", () => {
+      try {
+        const data = JSON.parse(body);
+        const text = String(data.text || data.message || "").slice(0, 500).trim();
+        if (!text) return send(res, 400, JSON.stringify({ error: "empty" }));
+        if (text.includes("\u{1F1F5}\u{1F1F8}")) return send(res, 403, JSON.stringify({ error: "blocked" }));
+        const msg = { text, time: new Date().toISOString() };
+        chatMessages.push(msg); chatMessages = chatMessages.slice(-200);
+        send(res, 200, JSON.stringify({ ok: true, message: msg }));
+      } catch { send(res, 400, JSON.stringify({ error: "bad json" })); }
+    });
+    return;
+  }
   if (url.pathname === "/group") {
     countGroup();
     res.writeHead(302, { Location: "https://chat.whatsapp.com/J5h9wCpgNrEIRQXb1agZev?s=cl&p=i&iam=2" });
