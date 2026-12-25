@@ -26,6 +26,12 @@
 <meta name="twitter:image" content="https://the-right-bloc.onrender.com/assets/flag.jpg">
 <meta name="twitter:image:alt" content="דגל ישראל כחול־לבן מתנופף על תורן בשמיים כחולים">
 <meta name="theme-color" content="#062a7a">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Right Bloc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23062a7a'/%3E%3Crect y='18' width='100' height='14' fill='%23fff'/%3E%3Crect y='68' width='100' height='14' fill='%23fff'/%3E%3Ctext x='50' y='64' font-size='42' text-anchor='middle' fill='%23fff'%3E%E2%9C%A1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -816,6 +822,11 @@ html.trb-banned .ban-overlay{display:flex}
 .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,43,.08),rgba(3,14,43,.38))}
 .thumb .play,.thumb .where{position:relative;z-index:2}
 .thumb .where{position:absolute}
+
+/* INSTALL APP BUTTON */
+.install-btn{display:none;width:100%;margin-top:10px;padding:13px 16px;border:0;border-radius:16px;background:linear-gradient(90deg,#062a7a,#0a3aa0);color:#fff;font:inherit;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(6,42,122,.4)}
+.install-btn.show{display:block}
+.install-btn:active{transform:scale(.99)}
 </style>
 <script>try{if(localStorage.getItem("trb_banned")==="1")document.documentElement.classList.add("trb-banned");}catch(e){}</script>
 </head>
@@ -854,6 +865,7 @@ html.trb-banned .ban-overlay{display:flex}
     </span>
     <span class="wa-cta">להצטרפות לקבוצה ←</span>
   </a>
+  <button class="install-btn" id="installBtn" type="button">📲 הורד את האתר לטלפון</button>
 
   <!-- HERO -->
   <div class="hero">
@@ -1697,6 +1709,28 @@ html.trb-banned .ban-overlay{display:flex}
   },{passive:true});
   toTop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 
+})();
+</script>
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+  }
+  var deferred = null;
+  var btn = document.getElementById("installBtn");
+  var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (installed && btn) btn.remove();
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    if (btn) btn.classList.add("show");
+  });
+  if (btn) btn.addEventListener("click", function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; btn.classList.remove("show"); });
+  });
+  window.addEventListener("appinstalled", function(){ if (btn) btn.remove(); });
 })();
 </script>
 </body>
