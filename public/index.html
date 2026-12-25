@@ -109,6 +109,9 @@ h1 .en{display:block;font-size:clamp(1.15rem,3.4vw,1.7rem);color:var(--gold);let
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker-track span{padding:0 22px;color:#eaf1ff;font-weight:600}
 .ticker-track b{color:var(--gold)}
+.last-updated{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,197,49,.14);border:1.5px solid rgba(255,197,49,.55);border-radius:999px;padding:10px 18px;font-weight:900;font-size:1.05rem;color:#fff;width:fit-content;max-width:100%}
+.last-updated .lu-time{color:var(--gold);font-size:1.25rem;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+.last-updated .lu-note{color:var(--muted);font-weight:700;font-size:.88rem}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 
 /* SECTIONS */
@@ -284,6 +287,7 @@ footer .brand{font-size:1.05rem}
       </div>
     </div>
   </div>
+  <p class="last-updated" role="status" aria-live="off"><span>🕐 עודכן לאחרונה:</span> <span class="lu-time" id="lastUpdatedTime">--:--:--</span> <span class="lu-note">שעון ישראל • מתעדכן כל 10 שניות</span></p>
 
   <!-- STATEMENTS -->
   <section id="statements">
@@ -599,7 +603,6 @@ footer .brand{font-size:1.05rem}
     <p><span class="brand">The Right <span style="color:var(--gold)">Bloc</span> 🇮🇱💪</span> — הגוש הימני, עדכונים חיים מהשטח.</p>
     <p>העדכונים באתר נאספו מאתרי החדשות המצוינים ליד כל ידיעה — C14, ערוץ 7, כיכר השבת, וואלה, חדשות 13, הארץ, ישראל היום, מקור ראשון, מעריב, i24NEWS, JDN, חדשות 0404 ואופקים שלי — ומוצגים עם מקור ושעה. לפני יציאה להפגנה או לנסיעה, בדקו את העדכונים האחרונים במשטרת ישראל ובנתיבי ישראל.</p>
     <div class="btn-row">
-      <button class="btn ghost" id="downloadBtn" type="button">⬇️ הורד את הדף כקובץ HTML</button>
       <a class="btn ghost" href="#top">⬆️ חזרה למעלה</a>
     </div>
     <p>© 2026 The Right Bloc • עודכן לאחרונה ב־25 בדצמבר 2026</p>
@@ -614,6 +617,13 @@ footer .brand{font-size:1.05rem}
   // Ticker: duplicate content for a seamless loop
   var track = document.getElementById("tickerTrack");
   track.innerHTML += track.innerHTML;
+
+  // Last-updated clock (Israel time), refreshed every 10 seconds
+  var luEl = document.getElementById("lastUpdatedTime");
+  var luFmt = new Intl.DateTimeFormat("he-IL",{timeZone:"Asia/Jerusalem",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+  function updateLastUpdated(){ luEl.textContent = luFmt.format(new Date()); }
+  updateLastUpdated();
+  setInterval(updateLastUpdated,10000);
 
   // Countdown to Saturday 26.12.2026 20:30 Israel time
   var target = new Date("2026-12-26T20:30:00+02:00").getTime();
@@ -692,18 +702,6 @@ footer .brand{font-size:1.05rem}
   },{passive:true});
   toTop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 
-  // Download this page as a single HTML file
-  document.getElementById("downloadBtn").addEventListener("click",function(){
-    var html="<!doctype html>\n"+document.documentElement.outerHTML;
-    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="the-right-bloc.html";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  });
 })();
 </script>
 </body>
