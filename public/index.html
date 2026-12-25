@@ -827,6 +827,14 @@ html.trb-banned .ban-overlay{display:flex}
 .install-btn{display:none;width:100%;margin-top:10px;padding:13px 16px;border:0;border-radius:16px;background:linear-gradient(90deg,#062a7a,#0a3aa0);color:#fff;font:inherit;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(6,42,122,.4)}
 .install-btn.show{display:block}
 .install-btn:active{transform:scale(.99)}
+
+/* PROTEST POINTS LIST */
+.points{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px}
+.points h3{margin:0 0 4px;font-size:1.05rem}
+.points .points-note{margin:0 0 10px;opacity:.85;font-size:.88rem}
+.points-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.points-list li{font-size:.92rem;line-height:1.55;background:rgba(3,14,43,.45);border-radius:12px;padding:9px 12px}
+.points-list b{color:var(--gold)}
 </style>
 <script>try{if(localStorage.getItem("trb_banned")==="1")document.documentElement.classList.add("trb-banned");}catch(e){}</script>
 </head>
@@ -1348,7 +1356,20 @@ html.trb-banned .ban-overlay{display:flex}
         <div class="go">לחדשות מהדרום ←</div>
       </button>
     </div>
-  </section>
+  
+    <div class="points">
+      <h3>📍 איפה מפגינים — רשימת המוקדים</h3>
+      <p class="points-note">מחר מוצ״ש 26.12 המוקד המרכזי: <b>צומת קפלן פינת דרך מנחם בגין, תל אביב — 20:30</b> (חסימות באזור מ־17:30). אלה מוקדי יום המחאה הארצי האחרון, לפי אזורים:</p>
+      <ul class="points-list">
+        <li><b>צפון:</b> כניסה לקצרין • צומת גומא • ראש פינה • נהריה • צומת כברי • עכו מזרח • צומת כרמיאל • מג׳דל כרום • צומת צלמון • המושבה מגדל • צומת צמח • פוריה • גבעת אבני • צומת גולני • הושעיה • צומת נהלל • עפולה</li>
+        <li><b>חיפה והחוף:</b> מרכז חורב בחיפה • צומת קריית אתא • צומת אור עקיבא (קניון אורות) • זכרון יעקב • צומת כרכור • חדרה</li>
+        <li><b>שרון:</b> צומת פולג בנתניה • צומת רעננה • רחוב ויצמן בכפר סבא • ראש העין</li>
+        <li><b>מרכז:</b> צומת קפלן־בגין בתל אביב • דרך נמיר פינת איינשטיין • קניון עזריאלי • כיכר הבימה • רחוב ביאליק ברמת גן • צומת ביאליק • צומת קפלן־ז׳בוטינסקי בפתח תקווה • צומת סגולה • בני ברק (רבי עקיבא פינת חזון איש) • מדיטק חולון • צומת יוספטל בבת ים • פארק המדע ברחובות • צומת ראשונים • צומת ניר צבי • צומת אל על • מול תחנת משטרת לוד • צומת שילת • צומת מודיעין • צומת אלעד • בית דגן • שוהם</li>
+        <li><b>ירושלים ויהודה ושומרון:</b> גשר המיתרים • כיכר פריז • צומת מבשרת ציון • צומת כביש 38/10 ליד בית שמש • צומת הר ברכה • צומת תפוח</li>
+        <li><b>דרום:</b> צומת לכיש • צומת סילבר באשקלון • צומת פלוגות ליד קריית גת • צומת שער הנגב • מצפה רמון • צומת מרכז שפירא • ירוחם • צומת קניון הנגב בבאר שבע</li>
+      </ul>
+    </div>
+</section>
 
   <!-- PEOPLE -->
   <section id="people">
