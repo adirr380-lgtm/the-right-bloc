@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: the-right-bloc
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true

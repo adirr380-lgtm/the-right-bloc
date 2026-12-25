@@ -1,0 +1,13 @@
+{
+  "name": "the-right-bloc-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Right Bloc - protest news site server, live updates every 10 seconds",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

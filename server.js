@@ -1,0 +1,67 @@
+// The Right Bloc - server (no dependencies, Node 18+)
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const PORT = process.env.PORT || 3000;
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || ""; // set this on the host!
+const ROOT = __dirname;
+const INDEX = path.join(ROOT, "public", "index.html");
+const DATA = path.join(ROOT, "data", "updates.json");
+
+function send(res, code, body, type) {
+  res.writeHead(code, {
+    "Content-Type": type || "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type, x-admin-token",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
+  });
+  res.end(body);
+}
+function readUpdates() {
+  try { return JSON.parse(fs.readFileSync(DATA, "utf8")); }
+  catch { return { updatedAt: null, items: [] }; }
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://x");
+  if (req.method === "OPTIONS") return send(res, 204, "");
+
+  if (url.pathname === "/api/health")
+    return send(res, 200, JSON.stringify({ ok: true, name: "The Right Bloc", time: new Date().toISOString() }));
+
+  // Site checks this every 10 seconds
+  if (url.pathname === "/api/updates" && req.method === "GET")
+    return send(res, 200, JSON.stringify(readUpdates()));
+
+  // Push a new update: POST /api/updates  header: x-admin-token: YOUR_TOKEN
+  // Body: {"items":[{"title":"...","place":"קפלן, תל אביב","time":"21:30"}]}
+  if (url.pathname === "/api/updates" && req.method === "POST") {
+    if (!ADMIN_TOKEN || req.headers["x-admin-token"] !== ADMIN_TOKEN)
+      return send(res, 401, JSON.stringify({ error: "bad token" }));
+    let body = "";
+    req.on("data", c => { body += c; if (body.length > 200000) req.destroy(); });
+    req.on("end", () => {
+      try {
+        const data = JSON.parse(body);
+        const items = Array.isArray(data.items) ? data.items.slice(0, 50) : [];
+        const out = { updatedAt: new Date().toISOString(), items };
+        fs.mkdirSync(path.dirname(DATA), { recursive: true });
+        fs.writeFileSync(DATA, JSON.stringify(out, null, 2));
+        send(res, 200, JSON.stringify({ ok: true, count: items.length }));
+      } catch { send(res, 400, JSON.stringify({ error: "bad json" })); }
+    });
+    return;
+  }
+
+  if (url.pathname === "/" || url.pathname === "/index.html") {
+    fs.readFile(INDEX, (err, buf) => {
+      if (err) return send(res, 500, "index.html missing", "text/plain; charset=utf-8");
+      send(res, 200, buf, "text/html; charset=utf-8");
+    });
+    return;
+  }
+  send(res, 404, JSON.stringify({ error: "not found" }));
+});
+server.listen(PORT, () => console.log("The Right Bloc server running on port " + PORT));
