@@ -30,6 +30,12 @@ function countVisit() {
   if (visitors.day !== day) { visitors.day = day; visitors.today = 0; }
   visitors.total++; visitors.today++; visitors.lastAt = new Date().toISOString();
 }
+let groupClicks = { total: 0, today: 0, day: "", lastAt: null };
+function countGroup() {
+  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+  if (groupClicks.day !== day) { groupClicks.day = day; groupClicks.today = 0; }
+  groupClicks.total++; groupClicks.today++; groupClicks.lastAt = new Date().toISOString();
+}
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "OPTIONS") return send(res, 204, "");
@@ -39,6 +45,14 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === "/api/visitors" && req.method === "GET")
     return send(res, 200, JSON.stringify(visitors));
+
+  if (url.pathname === "/api/group" && req.method === "GET")
+    return send(res, 200, JSON.stringify(groupClicks));
+  if (url.pathname === "/group") {
+    countGroup();
+    res.writeHead(302, { Location: "https://chat.whatsapp.com/J5h9wCpgNrEIRQXb1agZev?s=cl&p=i&iam=2" });
+    return res.end();
+  }
 
   // Site checks this every 10 seconds
   if (url.pathname === "/api/updates" && req.method === "GET")
