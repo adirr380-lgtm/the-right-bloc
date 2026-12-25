@@ -97,6 +97,28 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  const STATIC_FILES = {
+    "/manifest.json": ["public/manifest.json", "application/manifest+json; charset=utf-8"],
+    "/sw.js": ["public/sw.js", "text/javascript; charset=utf-8"],
+    "/assets/icon-192.png": ["public/assets/icon-192.png", "image/png"],
+    "/assets/icon-512.png": ["public/assets/icon-512.png", "image/png"],
+    "/assets/icon-maskable-512.png": ["public/assets/icon-maskable-512.png", "image/png"]
+  };
+  if (STATIC_FILES[url.pathname]) {
+    const [file, type] = STATIC_FILES[url.pathname];
+    fs.readFile(path.join(ROOT, file), (err, buf) => {
+      if (err) return send(res, 404, JSON.stringify({ error: "not found" }));
+      res.writeHead(200, {
+        "Content-Type": type,
+        "Content-Length": buf.length,
+        "Cache-Control": url.pathname === "/sw.js" ? "no-cache" : "public, max-age=86400",
+        "Access-Control-Allow-Origin": "*"
+      });
+      res.end(buf);
+    });
+    return;
+  }
+
   if (url.pathname === "/assets/flag.jpg") {
     fs.readFile(path.join(ROOT, "public", "assets", "flag.jpg"), (err, buf) => {
       if (err) return send(res, 404, JSON.stringify({ error: "not found" }));
