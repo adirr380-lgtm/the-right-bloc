@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>The Right Bloc 🇮🇱💪 | חדשות על הפגנות הימין — קפלן וכל הארץ</title>
 <meta name="description" content="The Right Bloc — הגוש הימני: חדשות, מבזקים, חסימות כבישים וסרטונים מהפגנות הימין בקפלן ובכל הארץ. צפון, מרכז, מזרח ודרום, עם מקור ושעה לכל עדכון.">
 <meta name="keywords" content="הפגנות ימין, הפגנת הימין בקפלן, קפלן, הגוש הימני, The Right Bloc, חסימות כבישים, מבזק חי, מחאת הימין, תקומה, נתניהו">
@@ -293,6 +293,64 @@ footer .brand{font-size:1.05rem}
   .brand-flag{width:36px;height:24px}
   .options-menu{gap:7px;margin-top:8px}
   .options-menu a{min-height:52px;font-size:.86rem;border-radius:14px}
+}
+/* ISRAEL FLAG BACKGROUND — blue-white flag behind all text and sections.
+   Fixed flag: two blue stripes + a large Star of David in the center,
+   softened with a white wash; cards float above it semi-transparent. */
+html{background:#f2f7ff}
+body{background:transparent}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%230038b8' stroke-opacity='0.40' stroke-width='4.5'%3E%3Cpolygon points='50,6 88,71 12,71'/%3E%3Cpolygon points='50,94 12,29 88,29'/%3E%3C/g%3E%3C/svg%3E") center 54% / min(80vmin,760px) no-repeat,
+    linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.32)),
+    linear-gradient(180deg,#ffffff 0 11%,#0a4fd6 11% 26%,#ffffff 26% 74%,#0a4fd6 74% 89%,#ffffff 89% 100%);
+}
+.flagbar,main.wrap{position:relative;z-index:1}
+a{color:#0a4fd6}
+header.top{background:rgba(3,18,55,.93)}
+.card,.statement,.region,.person{
+  background:linear-gradient(180deg,rgba(13,58,150,.90),rgba(8,42,115,.93));
+  border-color:rgba(255,255,255,.45);
+  box-shadow:0 14px 34px rgba(6,42,122,.28);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+.card a:not(.read){color:#ffd76a;font-weight:800}
+.hero{background:linear-gradient(160deg,rgba(10,58,160,.95),rgba(4,22,63,.97) 70%)}
+.next-card{
+  background:linear-gradient(135deg,rgba(255,122,26,.38),rgba(8,42,115,.94) 58%);
+  box-shadow:0 14px 34px rgba(6,42,122,.28);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+.ticker{background:rgba(3,18,51,.95);box-shadow:0 12px 30px rgba(6,42,122,.25)}
+.last-updated{background:rgba(6,42,122,.93);box-shadow:0 10px 26px rgba(6,42,122,.25)}
+.sec-head{
+  background:rgba(255,255,255,.84);
+  border:1.5px solid rgba(10,79,214,.35);border-radius:18px;
+  padding:14px 18px;box-shadow:0 10px 26px rgba(6,42,122,.16);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+h2{color:#062a7a}
+.sec-head p{color:#2c4f96;font-weight:700}
+.fbtn{background:rgba(6,42,122,.90);border-color:rgba(255,255,255,.65);box-shadow:0 8px 20px rgba(6,42,122,.22)}
+.fbtn[aria-pressed="true"]{background:#ffffff;color:#062a7a;border-color:#0a4fd6}
+.search{background:rgba(6,42,122,.94);box-shadow:0 10px 24px rgba(6,42,122,.22)}
+.empty{background:rgba(255,255,255,.90);color:#23427f;border-color:rgba(10,79,214,.5);font-weight:700}
+footer{
+  background:rgba(255,255,255,.88);
+  border:1.5px solid rgba(10,79,214,.30);border-radius:20px;
+  padding:24px;color:#2c4f96;box-shadow:0 12px 30px rgba(6,42,122,.16);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+footer .brand{color:#062a7a}
+footer .btn.ghost{background:#062a7a;color:#ffffff;border-color:#062a7a}
+@media (max-width:720px){
+  body::before{
+    background-size:min(98vmin,540px),auto,auto;
+    background-position:center 52%,0 0,0 0;
+  }
+  .sec-head{padding:12px 14px}
+  footer{padding:20px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
