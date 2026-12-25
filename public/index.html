@@ -624,7 +624,7 @@ footer{padding-inline:clamp(14px,2.5vw,28px)}
   .share-bar .share-btn{flex:1 1 0;min-height:50px;padding:10px 4px;font-size:.94rem;gap:6px}
   .share-bar .share-btn svg{width:20px;height:20px}
   .share-row .share-btn{flex:1 1 42%}
-  main.wrap,.wrap{padding-bottom:96px}
+  main.wrap,.wrap{padding-bottom:32px}
   .to-top{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .breaking{margin-top:20px;padding:20px 14px 22px}
@@ -1447,33 +1447,6 @@ html.trb-banned .ban-overlay{display:flex}
 
 <div class="toast" id="shareToast" role="status" aria-live="polite"></div>
 
-<!-- ANONYMOUS CHAT -->
-<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="פתיחת צ׳אט אנונימי">
-  <span aria-hidden="true">💬</span><span>צ׳אט אנונימי</span><span class="chat-dot" aria-hidden="true"></span>
-</button>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="צ׳אט אנונימי">
-  <div class="chat-head">
-    <div>
-      <strong>💬 צ׳אט אנונימי</strong><br>
-      <span>בלי שמות — כולם יכולים לכתוב</span>
-    </div>
-    <button class="chat-close" id="chatClose" type="button" aria-label="סגירת הצ׳אט">✕</button>
-  </div>
-  <p class="chat-warn">⚠️ מי ששולח דגל פלסטין נחסם מהאתר לצמיתות — בלי אפשרות לחזור.</p>
-  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
-  <form class="chat-form" id="chatForm">
-    <input class="chat-input" id="chatInput" type="text" maxlength="500" autocomplete="off" placeholder="כתבו הודעה אנונימית…" aria-label="כתבו הודעה אנונימית">
-    <button class="chat-send" id="chatSend" type="submit">שליחה</button>
-  </form>
-</div>
-<div class="ban-overlay" id="banOverlay" role="alertdialog" aria-label="נחסמת מהאתר">
-  <div class="ban-box">
-    <div class="ban-ico" aria-hidden="true">🚫</div>
-    <h2>נחסמת מהאתר</h2>
-    <p>שלחת דגל פלסטין בצ׳אט — ולכן אין לך יותר כניסה לאתר הזה. החסימה קבועה.</p>
-  </div>
-</div>
-
 <button class="to-top" id="toTop" type="button" aria-label="חזרה למעלה">⬆</button>
 
 <script>
@@ -1649,175 +1622,6 @@ html.trb-banned .ban-overlay{display:flex}
   },{passive:true});
   toTop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  // Anonymous chat: no names asked or shown.
-  // Messages go to the site server (/api/chat) when it exists;
-  // otherwise they are kept locally in this browser.
-  // Sending the Palestinian flag bans this browser from the site for good.
-  var BAN_KEY = "trb_banned";
-  var MSGS_KEY = "trb_chat_msgs";
-  var FLAG_RE = /\u{1F1F5}\u{1F1F8}/u;
-
-  var fab = document.getElementById("chatFab");
-  var panel = document.getElementById("chatPanel");
-  var closeBtn = document.getElementById("chatClose");
-  var msgsEl = document.getElementById("chatMsgs");
-  var form = document.getElementById("chatForm");
-  var input = document.getElementById("chatInput");
-  var sendBtn = document.getElementById("chatSend");
-  var overlay = document.getElementById("banOverlay");
-
-  function isBanned(){
-    try { return localStorage.getItem(BAN_KEY) === "1"; } catch(e){ return false; }
-  }
-  function ban(){
-    try { localStorage.setItem(BAN_KEY, "1"); } catch(e){}
-    document.documentElement.classList.add("trb-banned");
-    overlay.classList.add("show");
-    panel.classList.remove("open");
-    fab.setAttribute("aria-expanded","false");
-    window.scrollTo(0,0);
-  }
-  if(isBanned()){ ban(); return; }
-
-  var serverMode = null; // null = unknown, true = /api/chat, false = local
-  var loaded = false;
-  var pollTimer = null;
-  var timeFmt = new Intl.DateTimeFormat("he-IL",{timeZone:"Asia/Jerusalem",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-
-  function clean(list){
-    if(!Array.isArray(list)) return null;
-    var out = [];
-    list.forEach(function(m){
-      if(!m) return;
-      var text = typeof m === "string" ? m : (m.text || m.message || "");
-      text = String(text).slice(0,500);
-      if(!text.trim() || FLAG_RE.test(text)) return; // never show the flag
-      var ts = (typeof m === "object" && (m.ts || m.time || m.createdAt)) || null;
-      out.push({text:text, ts:ts ? new Date(ts).getTime() : null, mine:!!(typeof m === "object" && m.mine)});
-    });
-    return out.slice(-100);
-  }
-  function render(list){
-    msgsEl.innerHTML = "";
-    if(!list.length){
-      var empty = document.createElement("div");
-      empty.className = "chat-empty";
-      empty.textContent = "עדיין אין הודעות — היו הראשונים לכתוב 💪";
-      msgsEl.appendChild(empty);
-      return;
-    }
-    list.forEach(function(m){
-      var box = document.createElement("div");
-      box.className = "chat-msg" + (m.mine ? " mine" : "");
-      var p = document.createElement("p");
-      p.textContent = m.text;
-      box.appendChild(p);
-      if(m.ts && !isNaN(m.ts)){
-        var t = document.createElement("time");
-        t.textContent = timeFmt.format(new Date(m.ts));
-        box.appendChild(t);
-      }
-      msgsEl.appendChild(box);
-    });
-    msgsEl.scrollTop = msgsEl.scrollHeight;
-  }
-  function localMsgs(){
-    try { return clean(JSON.parse(localStorage.getItem(MSGS_KEY) || "[]")) || []; }
-    catch(e){ return []; }
-  }
-  function saveLocal(list){
-    try { localStorage.setItem(MSGS_KEY, JSON.stringify(list.slice(-100))); } catch(e){}
-  }
-  function fetchServer(){
-    return fetch("/api/chat", {headers:{"Accept":"application/json"}, cache:"no-store"})
-      .then(function(r){
-        if(!r.ok) throw new Error("no api");
-        return r.json();
-      })
-      .then(function(data){
-        var list = clean(Array.isArray(data) ? data : (data && data.messages));
-        if(!list) throw new Error("bad shape");
-        return list;
-      });
-  }
-  function load(){
-    if(serverMode === false){ render(localMsgs()); loaded = true; return; }
-    fetchServer().then(function(list){
-      serverMode = true; loaded = true; render(list);
-    }).catch(function(){
-      serverMode = false; loaded = true; render(localMsgs());
-    });
-  }
-  function poll(){
-    if(serverMode !== true || !panel.classList.contains("open")) return;
-    fetchServer().then(function(list){ render(list); }).catch(function(){});
-  }
-
-  function openPanel(){
-    panel.classList.add("open");
-    fab.setAttribute("aria-expanded","true");
-    if(!loaded) load(); else if(serverMode) poll(); else render(localMsgs());
-    clearInterval(pollTimer);
-    pollTimer = setInterval(poll, 5000);
-    setTimeout(function(){ input.focus(); }, 60);
-  }
-  function closePanel(){
-    panel.classList.remove("open");
-    fab.setAttribute("aria-expanded","false");
-    clearInterval(pollTimer);
-    fab.focus();
-  }
-  fab.addEventListener("click", function(){
-    if(panel.classList.contains("open")) closePanel(); else openPanel();
-  });
-  closeBtn.addEventListener("click", closePanel);
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && panel.classList.contains("open")) closePanel();
-  });
-  window.addEventListener("storage", function(e){
-    if(e.key === BAN_KEY && isBanned()) ban();
-    if(e.key === MSGS_KEY && serverMode === false && panel.classList.contains("open")) render(localMsgs());
-  });
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var text = input.value.trim().slice(0,500);
-    if(!text) return;
-    if(FLAG_RE.test(text)){ input.value = ""; ban(); return; }
-    input.value = "";
-    sendBtn.disabled = true;
-    function done(){ sendBtn.disabled = false; input.focus(); }
-    function saveMine(){
-      var list = localMsgs();
-      list.push({text:text, ts:Date.now(), mine:true});
-      saveLocal(list);
-      render(list);
-    }
-    if(serverMode === false){ saveMine(); done(); return; }
-    fetch("/api/chat", {
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({text:text})
-    }).then(function(r){
-      if(!r.ok) throw new Error("post failed");
-      serverMode = true;
-      return fetchServer().then(function(list){
-        // Mark the just-sent message as mine for alignment.
-        for(var i = list.length - 1; i >= 0; i--){
-          if(list[i].text === text){ list[i].mine = true; break; }
-        }
-        render(list);
-      });
-    }).catch(function(){
-      serverMode = false;
-      saveMine();
-    }).then(done, done);
-  });
 })();
 </script>
 </body>
