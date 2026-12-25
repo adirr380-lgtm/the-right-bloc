@@ -572,7 +572,67 @@ footer{padding-inline:clamp(14px,2.5vw,28px)}
 .card.video{padding:0;gap:0}
 .video .vbody{padding:9px 12px 11px}
 @media (max-width:720px){.video .vbody{padding:7px 9px 9px}}
+
+/* ANONYMOUS CHAT — regular round/rounded floating button + panel.
+   No names are shown or asked for; messages carry only text + time. */
+.chat-fab{
+  position:fixed;z-index:80;
+  inset-inline-start:16px;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:9px;
+  min-height:56px;padding:13px 22px;border-radius:999px;
+  border:2px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,#ffc531,#ff7a1a);
+  color:#062a7a;font-weight:900;font-size:1.08rem;line-height:1;
+  box-shadow:0 16px 38px rgba(0,0,0,.5),0 10px 26px rgba(255,150,30,.4);
+}
+.chat-fab:hover,.chat-fab:focus-visible{filter:brightness(1.07);outline:3px solid #fff;outline-offset:2px}
+.chat-fab .chat-dot{width:11px;height:11px;border-radius:50%;background:#128c4a;box-shadow:0 0 0 3px rgba(255,255,255,.75);animation:pulse 1.4s infinite}
+.chat-panel{
+  position:fixed;z-index:85;
+  inset-inline-start:16px;
+  bottom:calc(86px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  width:min(384px,calc(100vw - 24px));
+  height:min(560px,calc(100dvh - 120px));
+  display:none;flex-direction:column;overflow:hidden;
+  border-radius:22px;border:2px solid rgba(255,197,49,.7);
+  background:linear-gradient(180deg,#0a3aa0,#04163f 30%);
+  box-shadow:0 28px 70px rgba(0,0,0,.6);
+}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(3,18,55,.65);border-bottom:1px solid var(--line)}
+.chat-head strong{font-size:1.12rem;font-weight:900}
+.chat-head span{color:var(--muted);font-size:.82rem;font-weight:700}
+.chat-close{margin-inline-start:auto;width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font-size:1.05rem;font-weight:900;line-height:1}
+.chat-warn{margin:0;padding:9px 16px;background:rgba(255,59,48,.18);color:#ffd9d5;font-size:.83rem;font-weight:800;line-height:1.5;border-bottom:1px solid rgba(255,59,48,.4)}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);font-weight:700;line-height:1.7;padding:20px 10px}
+.chat-msg{max-width:86%;align-self:flex-start;background:rgba(255,255,255,.96);color:#062a7a;border-radius:16px;border-start-start-radius:5px;padding:9px 13px 6px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.chat-msg.mine{align-self:flex-end;background:linear-gradient(135deg,#ffc531,#ffb01a);border-start-start-radius:16px;border-end-end-radius:5px}
+.chat-msg p{margin:0;font-weight:700;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-msg time{display:block;margin-top:3px;font-size:.7rem;font-weight:800;color:rgba(6,42,122,.6);direction:ltr;text-align:end}
+.chat-form{display:flex;gap:8px;padding:12px;background:rgba(3,18,55,.65);border-top:1px solid var(--line)}
+.chat-input{flex:1;min-width:0;min-height:50px;padding:12px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.97);color:#062a7a;font-size:1rem;font-weight:600}
+.chat-input::placeholder{color:#5b74a8}
+.chat-input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.chat-send{flex:0 0 auto;min-height:50px;padding:12px 20px;border-radius:999px;border:0;background:linear-gradient(90deg,#ff7a1a,#ff3b30);color:#fff;font-weight:900;font-size:1rem;box-shadow:0 10px 24px rgba(255,90,40,.4)}
+.chat-send:disabled{opacity:.55;cursor:default}
+.ban-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(700px 420px at 50% 0%,rgba(255,59,48,.35),transparent 65%),linear-gradient(180deg,#04163f,#020b26)}
+.ban-overlay.show{display:flex}
+.ban-overlay .ban-box{max-width:520px}
+.ban-overlay .ban-ico{font-size:4.2rem;line-height:1}
+.ban-overlay h2{margin:16px 0 10px;font-size:clamp(1.8rem,6vw,2.6rem)}
+.ban-overlay p{margin:0;color:var(--muted);font-size:1.08rem;font-weight:700;line-height:1.75}
+html.trb-banned{overflow:hidden}
+html.trb-banned body>*:not(.ban-overlay){display:none!important}
+html.trb-banned .ban-overlay{display:flex}
+@media (max-width:720px){
+  .chat-fab{inset-inline-start:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));min-height:54px;padding:12px 19px;font-size:1rem}
+  .chat-panel{inset-inline-start:12px;bottom:calc(154px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));height:min(520px,calc(100dvh - 190px))}
+}
+@media (prefers-reduced-motion:reduce){.chat-fab .chat-dot{animation:none}}
 </style>
+<script>try{if(localStorage.getItem("trb_banned")==="1")document.documentElement.classList.add("trb-banned");}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -1018,6 +1078,33 @@ footer{padding-inline:clamp(14px,2.5vw,28px)}
 </nav>
 <div class="toast" id="shareToast" role="status" aria-live="polite"></div>
 
+<!-- ANONYMOUS CHAT -->
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="פתיחת צ׳אט אנונימי">
+  <span aria-hidden="true">💬</span><span>צ׳אט אנונימי</span><span class="chat-dot" aria-hidden="true"></span>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="צ׳אט אנונימי">
+  <div class="chat-head">
+    <div>
+      <strong>💬 צ׳אט אנונימי</strong><br>
+      <span>בלי שמות — כולם יכולים לכתוב</span>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="סגירת הצ׳אט">✕</button>
+  </div>
+  <p class="chat-warn">⚠️ מי ששולח דגל פלסטין נחסם מהאתר לצמיתות — בלי אפשרות לחזור.</p>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm">
+    <input class="chat-input" id="chatInput" type="text" maxlength="500" autocomplete="off" placeholder="כתבו הודעה אנונימית…" aria-label="כתבו הודעה אנונימית">
+    <button class="chat-send" id="chatSend" type="submit">שליחה</button>
+  </form>
+</div>
+<div class="ban-overlay" id="banOverlay" role="alertdialog" aria-label="נחסמת מהאתר">
+  <div class="ban-box">
+    <div class="ban-ico" aria-hidden="true">🚫</div>
+    <h2>נחסמת מהאתר</h2>
+    <p>שלחת דגל פלסטין בצ׳אט — ולכן אין לך יותר כניסה לאתר הזה. החסימה קבועה.</p>
+  </div>
+</div>
+
 <button class="to-top" id="toTop" type="button" aria-label="חזרה למעלה">⬆</button>
 
 <script>
@@ -1189,6 +1276,175 @@ footer{padding-inline:clamp(14px,2.5vw,28px)}
   },{passive:true});
   toTop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  // Anonymous chat: no names asked or shown.
+  // Messages go to the site server (/api/chat) when it exists;
+  // otherwise they are kept locally in this browser.
+  // Sending the Palestinian flag bans this browser from the site for good.
+  var BAN_KEY = "trb_banned";
+  var MSGS_KEY = "trb_chat_msgs";
+  var FLAG_RE = /\u{1F1F5}\u{1F1F8}/u;
+
+  var fab = document.getElementById("chatFab");
+  var panel = document.getElementById("chatPanel");
+  var closeBtn = document.getElementById("chatClose");
+  var msgsEl = document.getElementById("chatMsgs");
+  var form = document.getElementById("chatForm");
+  var input = document.getElementById("chatInput");
+  var sendBtn = document.getElementById("chatSend");
+  var overlay = document.getElementById("banOverlay");
+
+  function isBanned(){
+    try { return localStorage.getItem(BAN_KEY) === "1"; } catch(e){ return false; }
+  }
+  function ban(){
+    try { localStorage.setItem(BAN_KEY, "1"); } catch(e){}
+    document.documentElement.classList.add("trb-banned");
+    overlay.classList.add("show");
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded","false");
+    window.scrollTo(0,0);
+  }
+  if(isBanned()){ ban(); return; }
+
+  var serverMode = null; // null = unknown, true = /api/chat, false = local
+  var loaded = false;
+  var pollTimer = null;
+  var timeFmt = new Intl.DateTimeFormat("he-IL",{timeZone:"Asia/Jerusalem",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+
+  function clean(list){
+    if(!Array.isArray(list)) return null;
+    var out = [];
+    list.forEach(function(m){
+      if(!m) return;
+      var text = typeof m === "string" ? m : (m.text || m.message || "");
+      text = String(text).slice(0,500);
+      if(!text.trim() || FLAG_RE.test(text)) return; // never show the flag
+      var ts = (typeof m === "object" && (m.ts || m.time || m.createdAt)) || null;
+      out.push({text:text, ts:ts ? new Date(ts).getTime() : null, mine:!!(typeof m === "object" && m.mine)});
+    });
+    return out.slice(-100);
+  }
+  function render(list){
+    msgsEl.innerHTML = "";
+    if(!list.length){
+      var empty = document.createElement("div");
+      empty.className = "chat-empty";
+      empty.textContent = "עדיין אין הודעות — היו הראשונים לכתוב 💪";
+      msgsEl.appendChild(empty);
+      return;
+    }
+    list.forEach(function(m){
+      var box = document.createElement("div");
+      box.className = "chat-msg" + (m.mine ? " mine" : "");
+      var p = document.createElement("p");
+      p.textContent = m.text;
+      box.appendChild(p);
+      if(m.ts && !isNaN(m.ts)){
+        var t = document.createElement("time");
+        t.textContent = timeFmt.format(new Date(m.ts));
+        box.appendChild(t);
+      }
+      msgsEl.appendChild(box);
+    });
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+  function localMsgs(){
+    try { return clean(JSON.parse(localStorage.getItem(MSGS_KEY) || "[]")) || []; }
+    catch(e){ return []; }
+  }
+  function saveLocal(list){
+    try { localStorage.setItem(MSGS_KEY, JSON.stringify(list.slice(-100))); } catch(e){}
+  }
+  function fetchServer(){
+    return fetch("/api/chat", {headers:{"Accept":"application/json"}, cache:"no-store"})
+      .then(function(r){
+        if(!r.ok) throw new Error("no api");
+        return r.json();
+      })
+      .then(function(data){
+        var list = clean(Array.isArray(data) ? data : (data && data.messages));
+        if(!list) throw new Error("bad shape");
+        return list;
+      });
+  }
+  function load(){
+    if(serverMode === false){ render(localMsgs()); loaded = true; return; }
+    fetchServer().then(function(list){
+      serverMode = true; loaded = true; render(list);
+    }).catch(function(){
+      serverMode = false; loaded = true; render(localMsgs());
+    });
+  }
+  function poll(){
+    if(serverMode !== true || !panel.classList.contains("open")) return;
+    fetchServer().then(function(list){ render(list); }).catch(function(){});
+  }
+
+  function openPanel(){
+    panel.classList.add("open");
+    fab.setAttribute("aria-expanded","true");
+    if(!loaded) load(); else if(serverMode) poll(); else render(localMsgs());
+    clearInterval(pollTimer);
+    pollTimer = setInterval(poll, 5000);
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+  function closePanel(){
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded","false");
+    clearInterval(pollTimer);
+    fab.focus();
+  }
+  fab.addEventListener("click", function(){
+    if(panel.classList.contains("open")) closePanel(); else openPanel();
+  });
+  closeBtn.addEventListener("click", closePanel);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && panel.classList.contains("open")) closePanel();
+  });
+  window.addEventListener("storage", function(e){
+    if(e.key === BAN_KEY && isBanned()) ban();
+    if(e.key === MSGS_KEY && serverMode === false && panel.classList.contains("open")) render(localMsgs());
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = input.value.trim().slice(0,500);
+    if(!text) return;
+    if(FLAG_RE.test(text)){ input.value = ""; ban(); return; }
+    input.value = "";
+    sendBtn.disabled = true;
+    function done(){ sendBtn.disabled = false; input.focus(); }
+    function saveMine(){
+      var list = localMsgs();
+      list.push({text:text, ts:Date.now(), mine:true});
+      saveLocal(list);
+      render(list);
+    }
+    if(serverMode === false){ saveMine(); done(); return; }
+    fetch("/api/chat", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({text:text})
+    }).then(function(r){
+      if(!r.ok) throw new Error("post failed");
+      serverMode = true;
+      return fetchServer().then(function(list){
+        // Mark the just-sent message as mine for alignment.
+        for(var i = list.length - 1; i >= 0; i--){
+          if(list[i].text === text){ list[i].mine = true; break; }
+        }
+        render(list);
+      });
+    }).catch(function(){
+      serverMode = false;
+      saveMine();
+    }).then(done, done);
+  });
 })();
 </script>
 </body>
