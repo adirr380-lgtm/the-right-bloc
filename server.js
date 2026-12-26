@@ -37,6 +37,7 @@ function countGroup() {
   groupClicks.total++; groupClicks.today++; groupClicks.lastAt = new Date().toISOString();
 }
 let chatMessages = [];
+let alertsCache = { at: 0, data: null };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "OPTIONS") return send(res, 204, "");
@@ -46,6 +47,29 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === "/api/visitors" && req.method === "GET")
     return send(res, 200, JSON.stringify(visitors));
+
+
+  if (url.pathname === "/api/alerts" && req.method === "GET") {
+    const now = Date.now();
+    if (alertsCache.at && now - alertsCache.at < 3000)
+      return send(res, 200, JSON.stringify(alertsCache.data));
+    fetch("https://www.oref.org.il/WarningMessages/alert/alerts.json", {
+      headers: { "X-Requested-With": "XMLHttpRequest", "Referer": "https://www.oref.org.il/", "User-Agent": "Mozilla/5.0" }
+    }).then(async r => {
+      const text = (await r.text()).replace(/^\uFEFF/, "").trim();
+      let data = { ok: r.ok, active: false, areas: [], title: "", time: new Date().toISOString() };
+      if (text) {
+        try {
+          const j = JSON.parse(text);
+          const areas = j.data || j.areas || [];
+          data = { ok: true, active: areas.length > 0, areas, title: j.title || "", cat: j.cat || "", desc: j.desc || "", time: new Date().toISOString() };
+        } catch {}
+      }
+      alertsCache = { at: now, data };
+      send(res, 200, JSON.stringify(data));
+    }).catch(() => send(res, 200, JSON.stringify({ ok: false, active: false, areas: [], time: new Date().toISOString() })));
+    return;
+  }
 
   if (url.pathname === "/api/group" && req.method === "GET")
     return send(res, 200, JSON.stringify(groupClicks));
