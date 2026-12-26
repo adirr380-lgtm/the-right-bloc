@@ -45,6 +45,10 @@ const server = http.createServer((req, res) => {
   if (url.pathname === "/api/health")
     return send(res, 200, JSON.stringify({ ok: true, name: "The Right Bloc", time: new Date().toISOString() }));
 
+  if (url.pathname === "/api/version" && req.method === "GET") {
+    try { const st = fs.statSync(INDEX); return send(res, 200, JSON.stringify({ v: st.mtimeMs + "-" + st.size })); }
+    catch { return send(res, 200, JSON.stringify({ v: "" })); }
+  }
   if (url.pathname === "/api/visitors" && req.method === "GET")
     return send(res, 200, JSON.stringify(visitors));
 
@@ -53,21 +57,19 @@ const server = http.createServer((req, res) => {
     const now = Date.now();
     if (alertsCache.at && now - alertsCache.at < 3000)
       return send(res, 200, JSON.stringify(alertsCache.data));
-    fetch("https://www.oref.org.il/WarningMessages/alert/alerts.json", {
-      headers: { "X-Requested-With": "XMLHttpRequest", "Referer": "https://www.oref.org.il/", "User-Agent": "Mozilla/5.0" }
-    }).then(async r => {
-      const text = (await r.text()).replace(/^\uFEFF/, "").trim();
-      let data = { ok: r.ok, active: false, areas: [], title: "", time: new Date().toISOString() };
-      if (text) {
-        try {
-          const j = JSON.parse(text);
-          const areas = j.data || j.areas || [];
-          data = { ok: true, active: areas.length > 0, areas, title: j.title || "", cat: j.cat || "", desc: j.desc || "", time: new Date().toISOString() };
-        } catch {}
-      }
-      alertsCache = { at: now, data };
-      send(res, 200, JSON.stringify(data));
-    }).catch(() => send(res, 200, JSON.stringify({ ok: false, active: false, areas: [], time: new Date().toISOString() })));
+    fetch("https://api.tzevaadom.co.il/notifications", { headers: { "User-Agent": "Mozilla/5.0" } })
+      .then(async r => {
+        const j = await r.json().catch(() => null);
+        let data = { ok: r.ok && Array.isArray(j), active: false, areas: [], title: "", time: new Date().toISOString() };
+        if (Array.isArray(j) && j.length) {
+          const areas = [...new Set(j.flatMap(x => x.cities || []))];
+          const early = j.some(x => x.threat === 5 || x.threat === 6);
+          data = { ok: true, active: areas.length > 0, areas, title: early ? "התרעה מוקדמת" : "אזעקה — ירי רקטות וטילים", time: new Date().toISOString() };
+        }
+        alertsCache = { at: now, data };
+        send(res, 200, JSON.stringify(data));
+      })
+      .catch(() => send(res, 200, JSON.stringify({ ok: false, active: false, areas: [], time: new Date().toISOString() })));
     return;
   }
 
