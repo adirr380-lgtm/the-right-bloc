@@ -2206,11 +2206,11 @@ html.trb-banned .ban-overlay{display:flex}
   var lastVer='';
   function pollVer(){
     fetch('/api/version').then(function(r){return r.json()}).then(function(d){
-      if(lastVer && d.v && d.v!==lastVer) notify('📣 עדכון חדש באתר','עלה עדכון חדש: הפגנות, אזעקות, נפילות או יירוטים. לחצו לפתיחה.','update');
+      if(lastVer && d.v && d.v!==lastVer) notify('📣 עדכון הפגנות חדש','עלה עדכון חדש מההפגנות ומה שקורה בשטח. לחצו לפתיחה.','update');
       if(d.v) lastVer=d.v;
     }).catch(function(){});
   }
-  setInterval(pollVer,60000); pollVer();
+  setInterval(pollVer,30000); pollVer();
 })();
 </script>
 
