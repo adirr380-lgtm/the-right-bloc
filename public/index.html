@@ -2213,5 +2213,20 @@ html.trb-banned .ban-overlay{display:flex}
   setInterval(pollVer,60000); pollVer();
 })();
 </script>
+
+<style>header.top{transition:transform .25s ease}.options-menu{transition:opacity .2s ease,transform .25s ease}header.top.hide-cats .options-menu{opacity:0;transform:translateY(-8px);pointer-events:none;position:absolute;visibility:hidden}</style>
+<script>
+(function(){
+  var lastY=window.scrollY, ticking=false;
+  function onScroll(){
+    var y=window.scrollY, header=document.querySelector('header.top');
+    if(!header) return;
+    if(y>140 && y>lastY+4) header.classList.add('hide-cats');
+    else if(y<lastY-4 || y<=140) header.classList.remove('hide-cats');
+    lastY=y; ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+})();
+</script>
 </body>
 </html>
