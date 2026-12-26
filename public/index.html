@@ -854,6 +854,7 @@ html.trb-banned .ban-overlay{display:flex}
     <span class="wa-cta">להצטרפות לקבוצה ←</span>
   </a>
   <button class="install-btn" id="installBtn" type="button">📲 הורד את האתר לטלפון</button>
+  <button class="install-btn" id="notifyBtn" type="button" style="display:block;margin-top:8px;background:#b91c1c;color:#fff">🔔 הפעל התראות אזעקה ועדכונים</button>
 
   <!-- HERO -->
   <div class="hero">
@@ -988,7 +989,7 @@ html.trb-banned .ban-overlay{display:flex}
         <div style="padding:10px 12px;font-size:14px;line-height:1.7">
           <span style="color:#ff4d4d">●</span> אזעקה פעילה &nbsp;
           <span style="color:#ffa500">●</span> התרעה מוקדמת &nbsp;
-          <span style="color:#22c55e">●</span> אין אזעקה — אפשר לצאת מהמרחב המוגן לפי הנחיות פיקוד העורף<br>
+          <span style="color:#22c55e">●</span> אין אזעקה — אפשר לצאת מהמרחב המוגן לפי הנחיות פיקוד העורף<br>💥 נפילה &nbsp; 🛡️ יירוט — מסומנים על המפה מיד כשמדווחים, עם שם המקום והשעה<br>📍 מוקדי הפגנות הימין — לחצו על סימון לראות מקום ושעה<br>
           <span id="alertAreas">יירוטים ועדכוני חזית עולים במבזק החי למעלה. תמיד להישמע להנחיות פיקוד העורף.</span>
         </div>
       </div>
@@ -2091,11 +2092,49 @@ html.trb-banned .ban-overlay{display:flex}
 (function(){
   var cities={"תל אביב":[32.0853,34.7818],"ירושלים":[31.7683,35.2137],"חיפה":[32.794,34.9896],"באר שבע":[31.2529,34.7915],"אשקלון":[31.6688,34.5743],"אשדוד":[31.8044,34.6553],"ראשון לציון":[31.973,34.7925],"פתח תקווה":[32.084,34.8878],"נתניה":[32.3215,34.8532],"חולון":[32.0117,34.7748],"בת ים":[32.0171,34.7454],"רמת גן":[32.0684,34.8248],"רחובות":[31.8928,34.8113],"הרצליה":[32.1663,34.8436],"כפר סבא":[32.1782,34.9076],"רעננה":[32.1848,34.8713],"מודיעין":[31.898,35.0104],"לוד":[31.9515,34.8953],"רמלה":[31.9292,34.8656],"עכו":[32.9281,35.0765],"נהריה":[33.0059,35.0981],"טבריה":[32.7948,35.5312],"צפת":[32.9658,35.4983],"קריית שמונה":[33.2073,35.5697],"אילת":[29.5577,34.9519],"שדרות":[31.525,34.5962],"נתיבות":[31.423,34.5887],"אופקים":[31.3147,34.6203],"דימונה":[31.0686,35.0334],"ערד":[31.2614,35.2128],"בית שמש":[31.7514,34.9885],"גדרה":[31.8125,34.7778],"יבנה":[31.878,34.739],"קריית גת":[31.6108,34.7642],"עפולה":[32.6091,35.2892],"נצרת":[32.6996,35.3035],"כרמיאל":[32.9139,35.295],"חדרה":[32.434,34.9196],"קיסריה":[32.5,34.9],"זכרון יעקב":[32.5739,34.9525],"בני ברק":[32.0833,34.8333],"גבעתיים":[32.0717,34.8107],"אור יהודה":[32.0283,34.8561],"יהוד":[32.0333,34.8833],"נס ציונה":[31.9293,34.8019],"ראש העין":[32.0956,34.958],"הוד השרון":[32.15,34.8833],"אלעד":[32.0522,34.9508],"שוהם":[32.0,34.95],"אריאל":[32.1064,35.1875],"מעלה אדומים":[31.7774,35.2979],"ביתר עילית":[31.697,35.117],"מודיעין עילית":[31.9319,35.0406]};
   var map, layer, started=false;
+  var IMPACTS=[]; /* {type:'hit'|'intercept', label:'עיר/שכונה', time:'HH:MM', lat:0, lng:0} */
+  window.__setImpacts=function(list){ IMPACTS=list||[]; if(map) drawImpacts(); };
+  var PROTESTS=[
+    {label:'קפלן פינת בגין, תל אביב — ההפגנה המרכזית הערב 20:30, חסימות מ־17:30',lat:32.0745,lng:34.7920},
+    {label:'חיפה — מרכז חורב / סמי עופר, 17:30',lat:32.7868,lng:34.9870},
+    {label:'אור עקיבא — קניון אורות, 18:00',lat:32.5083,lng:34.9178},
+    {label:'טירת כרמל, 19:00',lat:32.7600,lng:34.9710},
+    {label:'זכרון יעקב, 19:00',lat:32.5739,lng:34.9525},
+    {label:'מעיין צבי',lat:32.5630,lng:34.9410},
+    {label:'צומת חלפתא, 20:00',lat:32.9160,lng:35.3600},
+    {label:'ירושלים — גשר המיתרים',lat:31.7890,lng:35.2030},
+    {label:'פתח תקווה — קפלן פינת ז׳בוטינסקי',lat:32.0890,lng:34.8600},
+    {label:'ראשון לציון — קניון הזהב / רישונים',lat:31.9800,lng:34.7700},
+    {label:'באר שבע — קניון הנגב',lat:31.2430,lng:34.8000},
+    {label:'אשקלון — סילבר',lat:31.6700,lng:34.5900},
+    {label:'נתניה — צומת פולג',lat:32.2800,lng:34.8600},
+    {label:'כפר סבא — ויצמן',lat:32.1750,lng:34.9050},
+    {label:'רחובות — פארק המדע',lat:31.9100,lng:34.8100},
+    {label:'מודיעין',lat:31.8980,lng:35.0104},
+    {label:'צומת גולני',lat:32.7710,lng:35.4500},
+    {label:'קצרין — כניסה לעיר',lat:32.9920,lng:35.6900},
+    {label:'מצפה רמון',lat:30.6100,lng:34.8000}
+  ];
+  function drawProtests(){
+    var g=L.layerGroup().addTo(map);
+    PROTESTS.forEach(function(x){
+      var icon=L.divIcon({className:'',html:'<div style="font-size:24px;text-shadow:0 0 4px #fff">📍</div>',iconSize:[28,28],iconAnchor:[14,24]});
+      L.marker([x.lat,x.lng],{icon:icon}).addTo(g).bindPopup('📍 הפגנת ימין — '+x.label);
+    });
+  }
+  function drawImpacts(){
+    if(!window.__impactLayer) window.__impactLayer=L.layerGroup().addTo(map);
+    window.__impactLayer.clearLayers();
+    IMPACTS.forEach(function(x){
+      var icon=L.divIcon({className:'',html:'<div style="font-size:26px;text-shadow:0 0 4px #000">'+(x.type==='hit'?'💥':'🛡️')+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
+      L.marker([x.lat,x.lng],{icon:icon}).addTo(window.__impactLayer).bindPopup((x.type==='hit'?'💥 נפילה':'🛡️ יירוט')+' — '+x.label+(x.time?' • '+x.time:''));
+    });
+  }
   function init(){
     if(started || !window.L) return; started=true;
     map=L.map('alertMap',{scrollWheelZoom:false}).setView([31.4,34.95],7);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
-    layer=L.layerGroup().addTo(map);
+    layer=L.layerGroup().addTo(map); drawImpacts(); drawProtests();
     check(); setInterval(check,5000);
   }
   function check(){
@@ -2124,6 +2163,72 @@ html.trb-banned .ban-overlay{display:flex}
   var el=document.getElementById('alertMap');
   if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting) init(); },{rootMargin:'200px'}).observe(el); }
   else window.addEventListener('load',init);
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('notifyBtn');
+  function label(){
+    if(!('Notification' in window)){ btn.textContent='🔔 התראות לא נתמכות בדפדפן הזה'; return; }
+    if(Notification.permission==='granted') btn.textContent='🔔 התראות פעילות — אזעקות ועדכונים יגיעו ישר';
+    else if(Notification.permission==='denied') btn.textContent='🔕 התראות חסומות — אפשר לאשר בהגדרות הדפדפן';
+    else btn.textContent='🔔 הפעל התראות אזעקה ועדכונים';
+  }
+  function ring(){
+    try{ if(navigator.vibrate) navigator.vibrate([400,150,400,150,600]); }catch(e){}
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      var ctx=new AC(), t=ctx.currentTime;
+      [880,660,880,660,880].forEach(function(f,i){
+        var o=ctx.createOscillator(), g=ctx.createGain();
+        o.type='sine'; o.frequency.value=f;
+        g.gain.setValueAtTime(0.001,t+i*0.35);
+        g.gain.exponentialRampToValueAtTime(0.5,t+i*0.35+0.05);
+        g.gain.exponentialRampToValueAtTime(0.001,t+i*0.35+0.32);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t+i*0.35); o.stop(t+i*0.35+0.34);
+      });
+    }catch(e){}
+  }
+  function notify(title,body,tag){
+    ring();
+    if(!('Notification' in window) || Notification.permission!=='granted') return;
+    if(navigator.serviceWorker && navigator.serviceWorker.controller){
+      navigator.serviceWorker.controller.postMessage({type:'notify',title:title,body:body,tag:tag});
+    } else {
+      try{ new Notification(title,{body:body,icon:'/assets/icon-192.png',dir:'rtl',lang:'he',tag:tag}); }catch(e){}
+    }
+  }
+  btn.addEventListener('click',function(){
+    if(!('Notification' in window)) return;
+    Notification.requestPermission().then(function(){
+      label();
+      if(Notification.permission==='granted') notify('The Right Bloc 🇮🇱💪','התראות פעילות: אזעקות, נפילות, יירוטים ועדכוני הפגנות יגיעו ישר לטלפון.','welcome');
+    });
+  });
+  label();
+  var lastKey='', lastUpdate='';
+  function poll(){
+    fetch('/api/alerts').then(function(r){return r.json()}).then(function(d){
+      var key=d.active?((d.title||'')+'|'+(d.areas||[]).join(',')):'';
+      if(key && key!==lastKey){
+        var early=/מוקדמ|בדקות הקרובות/.test(d.title||'');
+        notify(early?'🟠 התרעה מוקדמת':'🚨 אזעקה — צבע אדום',(d.title||'אזעקה')+': '+(d.areas||[]).join(', ')+' — להיכנס למרחב מוגן','alert');
+      }
+      if(!key && lastKey) notify('🟢 סיום אירוע','אין אזעקה פעילה. אפשר לצאת מהמרחב המוגן לפי הנחיות פיקוד העורף.','clear');
+      lastKey=key;
+    }).catch(function(){});
+  }
+  setInterval(poll,5000); poll();
+  var lastVer='';
+  function pollVer(){
+    fetch('/api/version').then(function(r){return r.json()}).then(function(d){
+      if(lastVer && d.v && d.v!==lastVer) notify('📣 עדכון חדש באתר','עלה עדכון חדש: הפגנות, אזעקות, נפילות או יירוטים. לחצו לפתיחה.','update');
+      if(d.v) lastVer=d.v;
+    }).catch(function(){});
+  }
+  setInterval(pollVer,60000); pollVer();
 })();
 </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE = "right-bloc-v1";
+const CACHE = "right-bloc-v2";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/assets/flag.jpg", "/assets/icon-192.png", "/assets/icon-512.png", "/manifest.json"])).then(() => self.skipWaiting()));
 });
@@ -16,4 +16,27 @@ self.addEventListener("fetch", (e) => {
       return res;
     }).catch(() => caches.match(e.request))
   );
+});
+
+self.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type === "notify") {
+    self.registration.showNotification(d.title || "The Right Bloc 🇮🇱", {
+      body: d.body || "",
+      icon: "/assets/icon-192.png",
+      badge: "/assets/icon-192.png",
+      dir: "rtl",
+      lang: "he",
+      vibrate: [400, 150, 400, 150, 600],
+      tag: d.tag || "right-bloc",
+      renotify: true
+    });
+  }
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const c of list) { if ("focus" in c) return c.focus(); }
+    return clients.openWindow("/");
+  }));
 });
