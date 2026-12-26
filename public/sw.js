@@ -1,4 +1,4 @@
-const CACHE = "right-bloc-v2";
+const CACHE = "right-bloc-v3";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/assets/flag.jpg", "/assets/icon-192.png", "/assets/icon-512.png", "/manifest.json"])).then(() => self.skipWaiting()));
 });
