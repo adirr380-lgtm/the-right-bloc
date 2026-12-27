@@ -768,6 +768,14 @@ html.trb-banned .ban-overlay{display:flex}
 .top-cd-share svg{width:28px;height:28px;flex:0 0 auto}
 .top-cd-share:hover,.top-cd-share:focus-visible{filter:brightness(1.1);outline:3px solid #fff;outline-offset:2px}
 .top-cd-note{margin:13px 0 0;color:var(--muted);font-weight:800;line-height:1.55}
+.cd-secondary{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);text-align:center}
+.cd-secondary-title{margin:0 0 10px;font-weight:900;font-size:clamp(1rem,3vw,1.25rem)}
+.cd-secondary-title b{color:var(--gold)}
+.countdown.small{gap:7px}
+.countdown.small .cd{min-width:64px;padding:9px 7px 7px;border-radius:13px;border:1px solid rgba(255,197,49,.5);background:rgba(2,9,32,.75)}
+.countdown.small .cd b{font-size:1.55rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.countdown.small .cd small{font-size:.8rem;color:#eaf1ff}
+.next-secondary{margin-top:14px;text-align:center;font-weight:800;color:var(--muted);line-height:1.55}
 @media (max-width:720px){
   .top-cd{padding:16px 12px 15px;border-radius:18px;margin-top:18px}
   .top-cd-row{gap:12px}
@@ -875,17 +883,27 @@ html.trb-banned .ban-overlay{display:flex}
     <div class="hero-body">
       <h1>חדשות על הפגנות 💪<span class="en">THE RIGHT BLOC</span></h1>
       <div class="top-cd">
-        <p class="top-cd-title">⏳ הספירה לאחור להפגנת מוצ״ש בקפלן — <b>קפלן פינת בגין • 2.1 • 20:30</b> 🇮🇱💪</p>
+        <p class="top-cd-title" id="topCdTitle">⏳ הספירה לאחור להפגנה הקרובה — <b>מחר, יום שני 28.12 • 20:00 • כביש 4, צומת גהה</b> 🇮🇱💪</p>
         <div class="top-cd-row">
-          <div class="countdown top-countdown" dir="ltr" role="timer" aria-label="ספירה לאחור להפגנת מוצאי שבת בקפלן פינת בגין, 2 בינואר 2027 בשעה 20:30">
-            <div class="cd"><b data-cd="d">–</b><small>ימים</small></div>
-            <div class="cd"><b data-cd="h">–</b><small>שעות</small></div>
-            <div class="cd"><b data-cd="m">–</b><small>דקות</small></div>
-            <div class="cd"><b data-cd="s">–</b><small>שניות</small></div>
+          <div class="countdown top-countdown" dir="ltr" role="timer" id="topCountdown" aria-label="ספירה לאחור להפגנת החירום מחר בצומת גהה">
+            <div class="cd"><b data-cd-main="d">–</b><small>ימים</small></div>
+            <div class="cd"><b data-cd-main="h">–</b><small>שעות</small></div>
+            <div class="cd"><b data-cd-main="m">–</b><small>דקות</small></div>
+            <div class="cd"><b data-cd-main="s">–</b><small>שניות</small></div>
           </div>
-          <a class="top-cd-share" href="https://wa.me/?text=%F0%9F%94%A5%20%D7%9E%D7%95%D7%A6%D7%B4%D7%A9%2020%3A30%20%E2%80%94%20%D7%A7%D7%A4%D7%9C%D7%9F%20%D7%A4%D7%99%D7%A0%D7%AA%20%D7%91%D7%92%D7%99%D7%9F%2C%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91.%20%D7%94%D7%A4%D7%92%D7%A0%D7%AA%20%D7%94%D7%99%D7%9E%D7%99%D7%9F%21%20%D7%A9%D7%9C%D7%97%D7%95%20%D7%9C%D7%97%D7%91%D7%A8%D7%99%D7%9D%20%D7%95%D7%91%D7%95%D7%90%D7%95%20%D7%91%D7%94%D7%9E%D7%95%D7%A0%D7%99%D7%9B%D7%9D%20%F0%9F%87%AE%F0%9F%87%B1%F0%9F%92%AA%20%D7%9B%D7%9C%20%D7%94%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%9B%D7%90%D7%9F%20%F0%9F%91%87%20https%3A//the-right-bloc.onrender.com" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ: שלחו לחברים — מוצאי שבת 20:30 קפלן"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.1 3C9.4 3 4 8.4 4 15.1c0 2.4.7 4.7 2 6.7L4 29l7.4-1.9c1.4.8 3 1.2 4.7 1.2 6.7 0 12.1-5.4 12.1-12.1C28.2 8.4 22.8 3 16.1 3Zm5.8 17.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg><span>שלחו לחברים: מוצ״ש 20:30 קפלן</span></a>
+          <a class="top-cd-share" id="topCdShare" href="https://wa.me/?text=%F0%9F%94%A5%20%D7%9E%D7%95%D7%A6%D7%B4%D7%A9%2020%3A30%20%E2%80%94%20%D7%A7%D7%A4%D7%9C%D7%9F%20%D7%A4%D7%99%D7%A0%D7%AA%20%D7%91%D7%92%D7%99%D7%9F%2C%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91.%20%D7%94%D7%A4%D7%92%D7%A0%D7%AA%20%D7%94%D7%99%D7%9E%D7%99%D7%9F%21%20%D7%A9%D7%9C%D7%97%D7%95%20%D7%9C%D7%97%D7%91%D7%A8%D7%99%D7%9D%20%D7%95%D7%91%D7%95%D7%90%D7%95%20%D7%91%D7%94%D7%9E%D7%95%D7%A0%D7%99%D7%9B%D7%9D%20%F0%9F%87%AE%F0%9F%87%B1%F0%9F%92%AA%20%D7%9B%D7%9C%20%D7%94%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%9B%D7%90%D7%9F%20%F0%9F%91%87%20https%3A//the-right-bloc.onrender.com" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ: שלחו לחברים — מוצאי שבת 20:30 קפלן"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.1 3C9.4 3 4 8.4 4 15.1c0 2.4.7 4.7 2 6.7L4 29l7.4-1.9c1.4.8 3 1.2 4.7 1.2 6.7 0 12.1-5.4 12.1-12.1C28.2 8.4 22.8 3 16.1 3Zm5.8 17.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg><span id="topCdShareText">שלחו לחברים: מחר 20:00 צומת גהה</span></a>
         </div>
-        <p class="top-cd-note" data-cd-note>עד הפגנת הימין בקפלן פינת בגין — בואו בהמוניכם, בלי אלימות 💪</p>
+        <p class="top-cd-note" data-cd-main-note>עד הפגנת החירום בכביש 4, צומת גהה — בואו להגן על המדינה, להגיע בהמוניכם, בלי אלימות 💪</p>
+        <div class="cd-secondary">
+          <p class="cd-secondary-title" id="secondaryCdTitle">📅 אחריה: <b>מוצ״ש 2.1 • 20:30 • קפלן פינת בגין</b></p>
+          <div class="countdown small" dir="ltr" role="timer" id="secondaryCountdown" aria-label="ספירה לאחור להפגנת מוצאי שבת בקפלן פינת בגין, 2 בינואר 2027 בשעה 20:30">
+            <div class="cd"><b data-cd-next="d">–</b><small>ימים</small></div>
+            <div class="cd"><b data-cd-next="h">–</b><small>שעות</small></div>
+            <div class="cd"><b data-cd-next="m">–</b><small>דקות</small></div>
+            <div class="cd"><b data-cd-next="s">–</b><small>שניות</small></div>
+          </div>
+          <p class="top-cd-note" data-cd-next-note>עד הפגנת הימין בקפלן פינת בגין — להגיע בהמוניכם 💪</p>
+        </div>
       </div>
       <p class="tagline">הגוש הימני • עדכונים חיים מהשטח 🔥</p>
       <p class="lede">מוקדים, חסימות, התראות, שידורים חיים וסרטונים מהפגנות הימין, מסודר לפי אזורים — מהחדש לישן.</p>
@@ -895,7 +913,7 @@ html.trb-banned .ban-overlay{display:flex}
         <span class="chip">📅 מוצ״ש 2.1 • <b>20:30</b> • קפלן פינת בגין</span>
         <span class="chip">🚆 רכבות מתוגברות • <b>10,200</b> מקומות בכל כיוון</span>
       </div>
-      <p class="updated">עודכן לאחרונה: יום ראשון, 27 בדצמבר 2026, בשעה 21:25 (שעון ישראל)</p>
+      <p class="updated">עודכן לאחרונה: יום ראשון, 27 בדצמבר 2026, בשעה 21:32 (שעון ישראל)</p>
     </div>
   </div>
 
@@ -922,6 +940,7 @@ html.trb-banned .ban-overlay{display:flex}
     <div class="ticker-view">
       <div class="ticker-track" id="tickerTrack">
       <span><b>מחר 20:00</b> 🚨 הפגנת חירום מחר, יום שני 28.12, בשעה 20:00 — כביש 4, צומת גהה. בואו להגן על המדינה 🇮🇱 להגיע בהמוניכם! 🇮🇱💪 בלי אלימות ובלי כיסוי פנים</span>
+      <span><b>21:12</b> 📅 ההפגנה המרכזית בקפלן נשארת במוצאי שבת — המארגנים דחו את המעבר לימי חמישי. מוצ״ש 2.1 ב־20:30, קפלן פינת בגין. להגיע בהמוניכם 🇮🇱💪</span>
       <span><b>19:32</b> 🔴 גולן ופורר מקדמים חבילת חוקים בהליך מזורז: זיהוי ביומטרי בזמן אמת במרחב הציבורי, סמכויות למשטרה לחיפוש סמוי במחשבים (רוגלות), החמרת ענישה בעבירות נשק והרחבת חילוט רכוש של ארגוני פשיעה. החוקים עוד צריכים לעבור בכנסת. המחאה שלנו חוקית — בלי אלימות ובלי כיסוי פנים 🇮🇱💪</span>
       <span><b>18:32</b> 🔴 המשטרה מקדמת מהלך להגדיר פעילי ימין קיצוני ביהודה ושומרון כחברים בארגון פשיעה תחת הכינוי ״הגבעונים״, במהלך שהוצג לשר לביטחון הפנים יאיר גולן וזוכה לתמיכתו. המהלך נועד לאפשר צווים מנהליים שיגבילו תנועה גם בלי ראיות מספיקות להעמדה לדין, פגיעה במימון והחמרת ענישה; טרם התקבלה החלטה סופית. המחאה שלנו חוקית — בלי אלימות ובלי כיסוי פנים 🇮🇱💪</span>
       <span><b>היום 20:00</b> 🚨 הפגנת חירום היום, יום ראשון 27.12, בשעה 20:00 — כביש 4, צומת גהה. להגיע בהמוניכם! 🇮🇱💪 בלי אלימות ובלי כיסוי פנים</span>
@@ -1229,24 +1248,35 @@ html.trb-banned .ban-overlay{display:flex}
 
   <!-- NEXT PROTEST -->
   <section id="next">
-    <div class="sec-head"><h2>📅 ההפגנה הקרובה</h2><p>שבוע רביעי ברציפות בקפלן</p></div>
+    <div class="sec-head"><h2>📅 ההפגנה הקרובה</h2><p id="nextSecSub">מחר בצומת גהה — ואחריה מוצ״ש בקפלן</p></div>
     <div class="next-card">
       <div>
-        <h3>מוצאי שבת, 2.1 • 20:30 • צומת קפלן פינת בגין, תל אביב</h3>
-        <p>הפגנת הימין תחת הכותרת ״מצילים את ישראל״, בהובלת תנועת תקומה, במחאה על הישענות הממשלה על המפלגות הערביות ובדרישה להקים ממשלת אחדות של המפלגות הציוניות. יותר מ־150 אלף איש הגיעו להפגנה ב־19.12.</p>
-        <p>הסעות מכל רחבי הארץ בהרשמה מראש.</p>
+        <h3 id="nextTitle">מחר, יום שני 28.12 • 20:00 • כביש 4, צומת גהה</h3>
+        <p id="nextDesc">הפגנת חירום — בואו להגן על המדינה 🇮🇱 להגיע בהמוניכם! המחאה שלנו חוקית — בלי אלימות ובלי כיסוי פנים.</p>
+        <p id="nextTransport">🚌 הסעות ונסיעות: לא פורסם מידע מאומת על הסעות מאורגנות לצומת גהה. בדקו לפני היציאה חסימות ועומסים בכביש 4 ובאזור מחלף גהה, והגיעו מוקדם.</p>
+        <p id="nextAfter">📅 אחריה: מוצ״ש 2.1 ב־20:30, קפלן פינת בגין, תל אביב — ההפגנה המרכזית נשארת במוצאי שבת, המעבר לימי חמישי נדחה.</p>
         <div class="btn-row">
-          <a class="btn" href="https://tickchak.co.il/119558" target="_blank" rel="noopener">🚌 הרשמה להסעות</a>
+          <a class="btn" id="nextShare" href="https://wa.me/?text=%F0%9F%9A%A8%20%D7%94%D7%A4%D7%92%D7%A0%D7%AA%20%D7%97%D7%99%D7%A8%D7%95%D7%9D%20%D7%9E%D7%97%D7%A8%2020%3A00%20%E2%80%94%20%D7%9B%D7%91%D7%99%D7%A9%204%2C%20%D7%A6%D7%95%D7%9E%D7%AA%20%D7%92%D7%94%D7%94.%20%D7%91%D7%95%D7%90%D7%95%20%D7%9C%D7%94%D7%92%D7%9F%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94%2C%20%D7%9C%D7%94%D7%92%D7%99%D7%A2%20%D7%91%D7%94%D7%9E%D7%95%D7%A0%D7%99%D7%9B%D7%9D%20%F0%9F%87%AE%F0%9F%87%B1%F0%9F%92%AA%20https%3A//the-right-bloc.onrender.com" target="_blank" rel="noopener">📲 שלחו לחברים בוואטסאפ</a>
         </div>
       </div>
       <div>
-        <div class="countdown" id="countdown" aria-label="ספירה לאחור להפגנה">
-          <div class="cd"><b id="cdD" data-cd="d">–</b><small>ימים</small></div>
-          <div class="cd"><b id="cdH" data-cd="h">–</b><small>שעות</small></div>
-          <div class="cd"><b id="cdM" data-cd="m">–</b><small>דקות</small></div>
-          <div class="cd"><b id="cdS" data-cd="s">–</b><small>שניות</small></div>
+        <div class="countdown" id="countdown" dir="ltr" role="timer" aria-label="ספירה לאחור להפגנה הקרובה">
+          <div class="cd"><b data-cd-main="d">–</b><small>ימים</small></div>
+          <div class="cd"><b data-cd-main="h">–</b><small>שעות</small></div>
+          <div class="cd"><b data-cd-main="m">–</b><small>דקות</small></div>
+          <div class="cd"><b data-cd-main="s">–</b><small>שניות</small></div>
         </div>
-        <p style="text-align:center" id="cdNote" data-cd-note>עד תחילת ההפגנה בקפלן</p>
+        <p style="text-align:center" data-cd-main-note>עד הפגנת החירום בצומת גהה</p>
+        <div class="cd-secondary">
+          <p class="cd-secondary-title" id="nextSecondaryTitle">📅 אחריה: <b>מוצ״ש 2.1 • 20:30 • קפלן פינת בגין</b></p>
+          <div class="countdown small" dir="ltr" role="timer" aria-label="ספירה לאחור להפגנה הבאה בקפלן">
+            <div class="cd"><b data-cd-next="d">–</b><small>ימים</small></div>
+            <div class="cd"><b data-cd-next="h">–</b><small>שעות</small></div>
+            <div class="cd"><b data-cd-next="m">–</b><small>דקות</small></div>
+            <div class="cd"><b data-cd-next="s">–</b><small>שניות</small></div>
+          </div>
+          <p class="next-secondary" data-cd-next-note>עד הפגנת הימין בקפלן פינת בגין</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1846,7 +1876,7 @@ html.trb-banned .ban-overlay{display:flex}
     <div class="btn-row">
       <a class="btn ghost" href="#top">⬆️ חזרה למעלה</a>
     </div>
-    <p>© 2026 The Right Bloc • עודכן לאחרונה ב־27 בדצמבר 2026 בשעה 21:25</p>
+    <p>© 2026 The Right Bloc • עודכן לאחרונה ב־27 בדצמבר 2026 בשעה 21:32</p>
   </footer>
 </main>
 
@@ -1874,28 +1904,114 @@ html.trb-banned .ban-overlay{display:flex}
   updateLastUpdated();
   setInterval(updateLastUpdated,10000);
 
-  // Live countdowns (top of page + next-protest card) to Saturday
-  // 26.12.2026 20:30 Israel time, refreshed every second
-  var target = new Date("2026-12-26T20:30:00+02:00").getTime();
-  var cdEls = {d:[],h:[],m:[],s:[]};
-  document.querySelectorAll("[data-cd]").forEach(function(el){
-    cdEls[el.getAttribute("data-cd")].push(el);
-  });
-  var cdNotes = document.querySelectorAll("[data-cd-note]");
-  function pad(n){return (n<10?"0":"")+n;}
-  function setCd(key,val){ cdEls[key].forEach(function(el){ el.textContent=val; }); }
-  function tickCd(){
-    var diff = target - Date.now();
-    if(diff<=0){
-      setCd("d","0");setCd("h","00");setCd("m","00");setCd("s","00");
-      cdNotes.forEach(function(n){ n.textContent="ההפגנה בקפלן יצאה לדרך — נתראה בשטח! 💪"; });
-      return;
+  // Live countdowns: ordered protest events. The main timer always shows
+  // the next upcoming protest; a second timer shows the one after it.
+  // When an event passes, timers roll forward automatically. If every
+  // listed event has passed, fall back to next Saturday 20:30 in Kaplan
+  // (recurring) so the timers never sit at zero/empty.
+  var PROTEST_EVENTS=[
+    {id:"geha-2026-12-28",start:"2026-12-28T20:00:00+02:00",
+     label:"מחר, יום שני 28.12 • 20:00 • כביש 4, צומת גהה",
+     short:"מחר 20:00 צומת גהה",
+     title:"מחר, יום שני 28.12 • 20:00 • כביש 4, צומת גהה",
+     desc:"הפגנת חירום — בואו להגן על המדינה 🇮🇱 להגיע בהמוניכם! המחאה שלנו חוקית — בלי אלימות ובלי כיסוי פנים.",
+     transport:"🚌 הסעות ונסיעות: לא פורסם מידע מאומת על הסעות מאורגנות לצומת גהה. בדקו לפני היציאה חסימות ועומסים בכביש 4 ובאזור מחלף גהה, והגיעו מוקדם.",
+     note:"עד הפגנת החירום בכביש 4, צומת גהה — בואו להגן על המדינה, להגיע בהמוניכם, בלי אלימות 💪",
+     aria:"ספירה לאחור להפגנת החירום מחר, יום שני 28 בדצמבר 2026 בשעה 20:00, כביש 4 צומת גהה",
+     share:"🚨 הפגנת חירום מחר 20:00 — כביש 4, צומת גהה. בואו להגן על המדינה, להגיע בהמוניכם 🇮🇱💪 כל העדכונים כאן 👇 https://the-right-bloc.onrender.com"},
+    {id:"kaplan-2027-01-02",start:"2027-01-02T20:30:00+02:00",
+     label:"מוצ״ש 2.1 • 20:30 • קפלן פינת בגין",
+     short:"מוצ״ש 20:30 קפלן",
+     title:"מוצאי שבת, 2.1 • 20:30 • צומת קפלן פינת בגין, תל אביב",
+     desc:"הפגנת הימין המרכזית בקפלן פינת בגין. ההפגנה נשארת במוצאי שבת — המעבר לימי חמישי נדחה. להגיע בהמוניכם! המחאה שלנו חוקית — בלי אלימות ובלי כיסוי פנים.",
+     transport:"🚌 הסעות ונסיעות: טרם פורסם מידע מאומת על הסעות ורכבות מתוגברות ל־2.1. בהפגנות קודמות פעל מערך הסעות ארצי ורכבות לתחנת תל אביב השלום; בדקו עדכונים כאן לפני היציאה. כבישים סביב קפלן נסגרו בהפגנות קודמות מ־17:30.",
+     note:"עד הפגנת הימין בקפלן פינת בגין — להגיע בהמוניכם, בלי אלימות 💪",
+     aria:"ספירה לאחור להפגנת מוצאי שבת בקפלן פינת בגין, 2 בינואר 2027 בשעה 20:30",
+     share:"🔥 מוצ״ש 20:30 — קפלן פינת בגין, תל אביב. הפגנת הימין! שלחו לחברים ובואו בהמוניכם 🇮🇱💪 כל העדכונים כאן 👇 https://the-right-bloc.onrender.com"}
+  ];
+  function israelParts(ts){
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",year:"numeric",month:"numeric",day:"numeric",weekday:"short",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"}).formatToParts(new Date(ts));
+    var o={}; parts.forEach(function(x){o[x.type]=x.value;}); return o;
+  }
+  function tzOffsetMs(ts){
+    var o=israelParts(ts);
+    var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);
+    return asUTC-Math.floor(ts/1000)*1000;
+  }
+  function israelTime(y,mo,d,h,mi){
+    var guess=Date.UTC(y,mo-1,d,h,mi,0);
+    return guess-tzOffsetMs(guess);
+  }
+  function nextKaplanSaturday(afterTs){
+    var o=israelParts(afterTs);
+    var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var add=(6-days[o.weekday]+7)%7;
+    var base=new Date(Date.UTC(+o.year,+o.month-1,+o.day+add));
+    var cand=israelTime(base.getUTCFullYear(),base.getUTCMonth()+1,base.getUTCDate(),20,30);
+    if(cand<=afterTs){
+      base=new Date(Date.UTC(+o.year,+o.month-1,+o.day+add+7));
+      cand=israelTime(base.getUTCFullYear(),base.getUTCMonth()+1,base.getUTCDate(),20,30);
     }
-    var sec=Math.floor(diff/1000);
-    setCd("d",Math.floor(sec/86400));
-    setCd("h",pad(Math.floor(sec%86400/3600)));
-    setCd("m",pad(Math.floor(sec%3600/60)));
-    setCd("s",pad(sec%60));
+    var dd=base.getUTCDate(), mm=base.getUTCMonth()+1;
+    return {id:"kaplan-recurring-"+base.getUTCFullYear()+"-"+mm+"-"+dd,startTs:cand,
+      label:"מוצ״ש "+dd+"."+mm+" • 20:30 • קפלן פינת בגין",
+      short:"מוצ״ש 20:30 קפלן",
+      title:"מוצאי שבת, "+dd+"."+mm+" • 20:30 • צומת קפלן פינת בגין, תל אביב",
+      desc:"הפגנת הימין המרכזית בקפלן פינת בגין, מוצאי שבת ב־20:30. להגיע בהמוניכם! המחאה שלנו חוקית — בלי אלימות ובלי כיסוי פנים.",
+      transport:"🚌 הסעות ונסיעות: בדקו עדכונים כאן לפני היציאה על הסעות, רכבות לתחנת תל אביב השלום וחסימות סביב קפלן.",
+      note:"עד הפגנת הימין בקפלן פינת בגין — להגיע בהמוניכם, בלי אלימות 💪",
+      aria:"ספירה לאחור להפגנת מוצאי שבת בקפלן פינת בגין בשעה 20:30",
+      share:"🔥 מוצ״ש 20:30 — קפלן פינת בגין, תל אביב. הפגנת הימין! שלחו לחברים ובואו בהמוניכם 🇮🇱💪 כל העדכונים כאן 👇 https://the-right-bloc.onrender.com"};
+  }
+  function upcomingEvents(now){
+    var list=PROTEST_EVENTS.map(function(e){
+      var c={}; for(var k in e)c[k]=e[k]; c.startTs=new Date(e.start).getTime(); return c;
+    }).filter(function(e){return e.startTs>now;}).sort(function(a,b){return a.startTs-b.startTs;});
+    while(list.length<2){
+      var after=list.length?list[list.length-1].startTs:now;
+      list.push(nextKaplanSaturday(after));
+    }
+    return list;
+  }
+  var cdMain={d:[],h:[],m:[],s:[]}, cdNext={d:[],h:[],m:[],s:[]};
+  document.querySelectorAll("[data-cd-main]").forEach(function(el){cdMain[el.getAttribute("data-cd-main")].push(el);});
+  document.querySelectorAll("[data-cd-next]").forEach(function(el){cdNext[el.getAttribute("data-cd-next")].push(el);});
+  function pad(n){return (n<10?"0":"")+n;}
+  function setGroup(group,diff){
+    var sec=Math.max(0,Math.floor(diff/1000));
+    var vals={d:String(Math.floor(sec/86400)),h:pad(Math.floor(sec%86400/3600)),m:pad(Math.floor(sec%3600/60)),s:pad(sec%60)};
+    Object.keys(vals).forEach(function(k){group[k].forEach(function(el){el.textContent=vals[k];});});
+  }
+  var currentMainId=null, currentNextId=null;
+  function setText(id,text){var el=document.getElementById(id); if(el)el.textContent=text;}
+  function setHTML(id,html){var el=document.getElementById(id); if(el)el.innerHTML=html;}
+  function applyEventText(main,next){
+    setHTML("topCdTitle","⏳ הספירה לאחור להפגנה הקרובה — <b>"+main.label+"</b> 🇮🇱💪");
+    setHTML("secondaryCdTitle","📅 אחריה: <b>"+next.label+"</b>");
+    setHTML("nextSecondaryTitle","📅 אחריה: <b>"+next.label+"</b>");
+    setText("nextSecSub",main.short+" — ואחריה "+next.label);
+    setText("nextTitle",main.title);
+    setText("nextDesc",main.desc);
+    setText("nextTransport",main.transport);
+    setText("nextAfter","📅 אחריה: "+next.title+" — להגיע בהמוניכם 🇮🇱💪");
+    document.querySelectorAll("[data-cd-main-note]").forEach(function(n){n.textContent=main.note;});
+    document.querySelectorAll("[data-cd-next-note]").forEach(function(n){n.textContent=next.note;});
+    var tc=document.getElementById("topCountdown"); if(tc)tc.setAttribute("aria-label",main.aria);
+    var sc=document.getElementById("secondaryCountdown"); if(sc)sc.setAttribute("aria-label",next.aria);
+    var shareHref="https://wa.me/?text="+encodeURIComponent(main.share);
+    var sh=document.getElementById("topCdShare"); if(sh)sh.href=shareHref;
+    setText("topCdShareText","שלחו לחברים: "+main.short);
+    var ns=document.getElementById("nextShare"); if(ns)ns.href=shareHref;
+  }
+  function tickCd(){
+    var now=Date.now();
+    var ev=upcomingEvents(now), main=ev[0], next=ev[1];
+    if(main.id!==currentMainId||next.id!==currentNextId){
+      currentMainId=main.id; currentNextId=next.id;
+      applyEventText(main,next);
+    }
+    setGroup(cdMain,main.startTs-now);
+    setGroup(cdNext,next.startTs-now);
   }
   tickCd(); setInterval(tickCd,1000);
 
